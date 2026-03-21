@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en-us">
+    <head>
+        <script data-ad-client="ca-pub-6244473643910448" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+<meta name="google-site-verification" content="9qs7VjxtSrYMqw5OElxCdKv_gnssSRi6acB2iYlZnGA" />
+<meta property="og:url" content="https://www.kaitoy.xyz/2026/03/21/mcp-apps-nasa-images/">
+<meta property="og:site_name" content="To Be Decided">
+<meta name="twitter:card" content="summary"></meta>
+<link rel="canonical" href="https://www.kaitoy.xyz/2026/03/21/mcp-apps-nasa-images/">
+
+
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MCP Apps詳解 ― MCPで宇宙を見た | To Be Decided">
+  <title>MCP Apps詳解 ― MCPで宇宙を見た | To Be Decided</title>
+  <meta property="og:description" content="MCP Appsで宇宙のスライドショーを見れるMCPサーバーを実装して仕組みとユースケースを理解できたので、解説する。">
+  <meta name="description" content="MCP Appsで宇宙のスライドショーを見れるMCPサーバーを実装して仕組みとユースケースを理解できたので、解説する。">
+  <meta property="og:image" content="https://www.kaitoy.xyz/images/mcp.png">
+
+
+
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        <style>
+
+    html body {
+        font-family: 'Noto Sans JP', sans-serif;
+        background-color: #fefefe;
+    }
+
+    :root {
+        --accent: #fa1e44;
+        --border-width:  5px ;
+    }
+
+</style>
+
+
+<link rel="stylesheet" href="https://www.kaitoy.xyz/css/main.css">
+
+
+
+
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
+<script>
+  var webFontConfig = {
+    google: {
+      families: ['Noto Sans JP:400,700:japanese'],
+      active: function() {
+        sessionStorage.fonts = true;
+      }
+    },
+    timeout: 3000
+  };
+  WebFont.load(webFontConfig);
+</script>
+
+
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/styles/monokai.min.css"> 
+
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+ 
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/highlight.min.js"></script>
+
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/languages/typescript.min.js"></script>  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/languages/html.min.js"></script> 
+
+    <script>hljs.initHighlightingOnLoad();</script>
+
+
+
+
+
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+<script>$(document).on('click', function() { $('.collapse').collapse('hide'); })</script>
+ <meta name="generator" content="Hugo 0.55.1" />
+        
+        
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-65248565-1"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments)};
+          gtag('js', new Date());
+
+          gtag('config', 'UA-65248565-1');
+        </script>
+        
+    </head>
+
+    
+
+    <body>
+         
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/ja_JP/sdk.js#xfbml=1&version=v9.0" nonce="WjvU2Pqv"></script>
+
+        <nav class="navbar navbar-default navbar-fixed-top">
+
+            <div class="container">
+
+                <div class="navbar-header">
+
+                    <a class="navbar-brand visible-xs" href="#">MCP Apps詳解 ― MCPで宇宙を見た</a>
+
+                    <button class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+
+                </div>
+
+                <div class="collapse navbar-collapse">
+
+                    
+                        <ul class="nav navbar-nav">
+                            
+                                <li><a href="/">Home</a></li>
+                            
+                                <li><a href="/post/">Posts</a></li>
+                            
+                                <li><a href="/tags/">Tags</a></li>
+                            
+                                <li><a href="/about/">About</a></li>
+                            
+                        </ul>
+                    
+
+                    
+                        <ul class="nav navbar-nav navbar-right">
+                            
+                                <li class="navbar-icon"><a href="mailto:kaitoy@pcap4j.org"><i class="fa fa-envelope-o"></i></a></li>
+                            
+                                <li class="navbar-icon"><a href="https://github.com/kaitoy"><i class="fa fa-github"></i></a></li>
+                            
+                                <li class="navbar-icon"><a href="https://www.linkedin.com/in/kaito-yamada-8558b913a"><i class="fa fa-linkedin"></i></a></li>
+                            
+                                <li class="navbar-icon"><a href="https://www.facebook.com/yamada.kaito.90"><i class="fa fa-facebook-square"></i></a></li>
+                            
+                        </ul>
+                    
+
+                </div>
+
+            </div>
+
+        </nav>
+
+
+<main>
+
+    <div class="single-post">
+        <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2026/03/21/mcp-apps-nasa-images/">MCP Apps詳解 ― MCPで宇宙を見た</a></h4>
+    <h5>Sat, Mar 21, 2026</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/mcp"><kbd class="item-tag">MCP</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/llm"><kbd class="item-tag">LLM</kbd></a>
+    
+
+</div>
+
+
+        <div class="cover">
+            <a href="/2026/03/21/mcp-apps-nasa-images/">
+                <img src="https://www.kaitoy.xyz/images/mcp.png" alt="MCP Apps詳解 ― MCPで宇宙を見た">
+            </a>
+        </div>
+
+        
+        <h4 class="page-header">Table of Contents</h4>
+        <aside>
+            <nav id="TableOfContents">
+<ul>
+<li><a href="#mcp-appsとは">MCP Appsとは</a></li>
+<li><a href="#mcp-appsのユースケース">MCP Appsのユースケース</a></li>
+<li><a href="#nasa-images-mcp-server">NASA Images MCP Server</a></li>
+<li><a href="#mcp-appsの仕組み">MCP Appsの仕組み</a></li>
+<li><a href="#mcpホストとmcpアプリ間の通信">MCPホストとMCPアプリ間の通信</a>
+<ul>
+<li><a href="#mcpホストとmcpアプリ間のコネクション確立時の通知の挙動">MCPホストとMCPアプリ間のコネクション確立時の通知の挙動</a></li>
+</ul></li>
+<li><a href="#mcp-appsのセキュリティ">MCP Appsのセキュリティ</a>
+<ul>
+<li><a href="#sandbox-proxy">Sandbox Proxy</a></li>
+<li><a href="#iframeのallow属性">iframeのallow属性</a></li>
+<li><a href="#content-security-policy-csp">Content Security Policy (CSP)</a></li>
+</ul></li>
+</ul>
+</nav>
+        </aside>
+        <hr>
+        
+
+        <br> <div class="text-justify"><p>MCP Appsで宇宙のスライドショーを見れるMCPサーバーを実装して仕組みとユースケースを理解できたので、解説する。</p>
+
+<p>なお、この記事には生成AIの出力は含まれない。</p>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6244473643910448"
+     data-ad-slot="1845600530"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+
+<h1 id="mcp-appsとは">MCP Appsとは</h1>
+
+<p>MCP自体については<a href="https://www.kaitoy.xyz/2025/11/23/all-about-mcp/">以前の記事</a>で解説したのでここでは端折る。</p>
+
+<p><a href="https://modelcontextprotocol.io/docs/extensions/apps">MCP Apps</a>はMCPを拡張した仕様。
+MCP Toolsで取得した結果をWeb UIで見たり、Web UIでMCPサーバーとやり取りできる。</p>
+
+<p>このWeb UIはClaude Desktopとかのチャット画面内に埋め込まれるので、ユーザーはMCPツールの呼び出しからグラフィカルな結果の確認や操作まで、シームレスにできて便利。</p>
+
+<h1 id="mcp-appsのユースケース">MCP Appsのユースケース</h1>
+
+<p>MCP Appsの登場によりMCPは、ツールやリソースの機能による単なるテキストのやり取りから、AIがチャット内で専用の操作パネルやビューアを展開する形態へと進化した。</p>
+
+<p>これにより、以下のようなユースケースが実現できるようになる。</p>
+
+<ol>
+<li><p><strong>Visualization</strong></p>
+
+<p>DatadogとかTableauとかPostgreSQLとか、データをためたり分析したりするサービスにMCPでクエリをかけるケースでは、その結果をテキストで返すより、MCP Appsをつかってグラフや表で見せた方が圧倒的にわかりやすい。</p></li>
+
+<li><p><strong>Interactive Canvas</strong></p>
+
+<p>CanvaとかDraw.ioとか、デザインしたり図を書いたりするサービスをMCPでAIにつないで、プロンプトで絵や図を生成する場合、自然言語で伝えきれないところがあったり気に入らないところが残ったりして、微調整や仕上げを人手でやりたくなることが多い。</p>
+
+<p>MCP Appsを使えば、チャットで指示してAIで生成されたものをチャット内に直接埋め込むことができるので、ウィンドウの切り替えなしで確認できるし、エディタを埋め込むような形にすればその場で直接調整できるので便利。</p></li>
+
+<li><p><strong>Mini Console</strong></p>
+
+<p><a href="https://github.com/srinipusuluri/airline_reservation_system_mcp">フライトの予約</a>をしたり、GitHubのIssueやServiceNowのチケットを作ったり、サービスに対してなんらかの操作をするようなMCPサーバーでは、ユーザーのプロンプトでのリクエストを受けて、Elicitationとかでテキストベースのやりとりで情報を補完したりして処理を完遂することもできる。
+けど、やりとりが多いと煩雑だし、テキストベースだと、例えば座席の選択とか非常にやりにくいことが想像できる。</p>
+
+<p>これをMCP Appsでちょっとした画面を表示して操作できるようにしてあげるだけで、かなりユーザビリティが上がる。</p>
+
+<p>後述のようにMCP Appsはカメラ機能も使えるので、顔認証したり、パスポートのスキャンしたり、QRコードでモバイル連携したり、テキストベースだと不可能なことも可能になる。</p></li>
+
+<li><p><strong>Entertainment</strong></p>
+
+<p>MCP AppsはWeb UIが使えるので、スライドショー見せたり、音楽流したり、動画見せたり、ユーザーを単に楽しませるような用途も考えられる。
+従来のMCPツールの実用的な用途を超えて、可能性が広がる。</p></li>
+</ol>
+
+<p><br></p>
+
+<p>この他にも、MCP Appsには後述のようにチャットにメッセージやコンテキストを追加する機能もあるので、Web UIで収集した情報を使ったRAGみたいなことも考えられる。</p>
+
+<h1 id="nasa-images-mcp-server">NASA Images MCP Server</h1>
+
+<p>MCP AppsのEntertainmentユースケースの一例として、宇宙の画像のスライドショーを見れるMCPサーバーを作った。</p>
+
+<p><a href="https://www.npmjs.com/package/@kaitoy/nasa-images-mcp-server">NASA Images MCP Server</a>:</p>
+
+<p><img src="https://github.com/kaitoy/nasa-images-mcp-server/raw/master/nasa-images-mcp.gif" alt="nasa-images-mcp.gif" /></p>
+
+<p><br></p>
+
+<p>これをGitHub CopilotとかClaude Desktopにつないで、「地球の画像が見たい」のようなプロンプトを入力すると、<a href="https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf">NASA Images API</a>で画像を検索してMCP AppsのWeb UIで表示する。</p>
+
+<p><a href="https://registry.modelcontextprotocol.io/?q=io.github.kaitoy%2Fnasa-images">公式MCPレジストリ</a>にも登録した。</p>
+
+<h1 id="mcp-appsの仕組み">MCP Appsの仕組み</h1>
+
+<p><img src="/images/mcp-apps-nasa-images/mcpApps.svg" alt="mcpApps.svg" /></p>
+
+<p><br></p>
+
+<p>MCP Appsは図にするとこんな感じ。
+右のMCPホストは、ChatGPTとかClaude DesktopとかのAIチャットアプリ。
+それに左のMCPサーバーがつないである構成。
+このMCPサーバーは、MCP Apps機能を備えたMCPツールが実装されている。</p>
+
+<p>チャットでそのツールが必要になるようなプロンプトを入力すると、MCPホストがMCPサーバーのツールを呼び出して、そのレスポンスを受け取る。
+このレスポンスは普通のMCPツールのレスポンスのJSON-RPCオブジェクトとほぼ同じだけど、<code>_meta</code>フィールドに以下のようなUIリソース情報(<strong>UIツールメタデータ</strong>)が付く。</p>
+
+<p><strong>UIツールメタデータ</strong>:</p>
+<div class="highlight"><pre style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-typescript" data-lang="typescript">{
+  ui: {
+    resourceUri?: <span style="color:#6ab825;font-weight:bold">string</span>;
+    visibility?: <span style="color:#6ab825;font-weight:bold">Array</span>&lt;<span style="color:#ed9d13">&#34;model&#34;</span> | <span style="color:#ed9d13">&#34;app&#34;</span>&gt;;
+  }
+}</code></pre></div>
+<p><code>visibility</code>は誰がツールにアクセスできるかという付加的なフラグで、重要なのは<code>resourceUri</code>の方。
+<code>resourceUri</code>の値は<code>ui://</code>というスキーマのURIで、上記レスポンスを返したMCPサーバー上のMCPリソースのURI。</p>
+
+<p>MCP Apps対応のMCPホストは、ツールのレスポンスにUIツールメタデータを見つけると、続けて<code>resourceUri</code>のURIに対して<code>resources/read</code>するリクエストをMCPサーバーに送る。</p>
+
+<p>その結果、以下のような <strong>UIリソースオブジェクト</strong> を取得する。</p>
+
+<p><strong>UIリソースオブジェクト</strong>:</p>
+<div class="highlight"><pre style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-typescript" data-lang="typescript">{
+  contents: [{
+    uri: <span style="color:#6ab825;font-weight:bold">string</span>;   <span style="color:#999;font-style:italic">// 上記resourceUriとおなじ値
+</span><span style="color:#999;font-style:italic"></span>    mimeType: <span style="color:#ed9d13">&#34;text/html;profile=mcp-app&#34;</span>;
+    text?: <span style="color:#6ab825;font-weight:bold">string</span>; <span style="color:#999;font-style:italic">// UIのHTMLドキュメント
+</span><span style="color:#999;font-style:italic"></span>    blob?: <span style="color:#6ab825;font-weight:bold">string</span>; <span style="color:#999;font-style:italic">// UIのHTMLドキュメントのbase64エンコード版。
+</span><span style="color:#999;font-style:italic"></span>    _meta?: {
+      ui?: {
+        csp?: {
+          <span style="color:#999;font-style:italic">// UIからfetch/XHR/WebSocketでアクセスするドメイン
+</span><span style="color:#999;font-style:italic"></span>          connectDomains?: <span style="color:#6ab825;font-weight:bold">string</span>[];
+
+          <span style="color:#999;font-style:italic">// UIから取得するリソース(scripts, images, styles, fonts)のドメイン
+</span><span style="color:#999;font-style:italic"></span>          resourceDomains?: <span style="color:#6ab825;font-weight:bold">string</span>[];
+
+          <span style="color:#999;font-style:italic">// UIに埋め込むiframeのドメイン
+</span><span style="color:#999;font-style:italic"></span>          frameDomains?: <span style="color:#6ab825;font-weight:bold">string</span>[];
+
+          <span style="color:#999;font-style:italic">// base URI
+</span><span style="color:#999;font-style:italic"></span>          baseUriDomains?: <span style="color:#6ab825;font-weight:bold">string</span>[];
+        };
+        permissions?: {
+          camera?: {};         <span style="color:#999;font-style:italic">// カメラへのアクセス許可
+</span><span style="color:#999;font-style:italic"></span>          microphone?: {};     <span style="color:#999;font-style:italic">// マイクへのアクセス許可
+</span><span style="color:#999;font-style:italic"></span>          geolocation?: {};    <span style="color:#999;font-style:italic">// 地理位置情報へのアクセス許可
+</span><span style="color:#999;font-style:italic"></span>          clipboardWrite?: {}; <span style="color:#999;font-style:italic">// クリップボードへの書き込み許可
+</span><span style="color:#999;font-style:italic"></span>        };
+        domain?: <span style="color:#6ab825;font-weight:bold">string</span>;
+        prefersBorder?: <span style="color:#6ab825;font-weight:bold">boolean</span>;
+      };
+    };
+  }];
+}</code></pre></div>
+<p>UIリソースオブジェクトにはいろいろプロパティはあるけど、一番大事なのは<code>text</code>と<code>blob</code>。
+<code>text</code>か<code>blob</code>のいずれかにUIのHTMLドキュメントが書かれているので、MCPホストはそれをiframeの<code>srcdoc</code>にセットするなどしてレンダリングする。</p>
+
+<p>このiframeのなかでは以下のようなことが起こる。</p>
+
+<ol>
+<li>レンダリングされたHTMLドキュメントに含まれる<code>&lt;script&gt;</code>タグにより、JavaScriptアプリ(i.e. <strong>MCPアプリ</strong>)がロードされて実行される。</li>
+<li>MCPアプリは自身の初期化処理をしたあと、<strong>MCPホストとコネクションを張る。</strong></li>
+<li>そのコネクションを通して、MCPホストが上記のMCPツール実行のインプットとレスポンスをMCPアプリに渡す。(これについては詳細を後述する。)</li>
+<li>MCPアプリは渡されたレスポンスをグラフィカルにユーザーに見せたりしつつ、ユーザーとのインタラクションを開始する。</li>
+</ol>
+
+<p>MCPアプリはコンセプトとしてはMCPクライアントみたいなものとされていて、MCPホストとのコネクションを通してMCPサーバーのツールを実行したりリソースを取得したりできる。</p>
+
+<p>また、上記のUIリソースオブジェクトの<code>_meta.ui.csp.connectDomains</code>で指定されたドメインのWebサーバーのAPIを叩いたり、<code>_meta.ui.permissions</code>で許可されていればカメラとかにもアクセスできるので、アイデア次第で幅広いことができる。</p>
+
+<h1 id="mcpホストとmcpアプリ間の通信">MCPホストとMCPアプリ間の通信</h1>
+
+<p>前節に書いたように、MCPアプリはMCPホストとコネクションを張り、それにより双方向通信をすることができる。
+その通信を実現する仕組みが <strong>postMessageトランスポート</strong> と呼ばれるもので、MCPアプリとMCPホストとの間で<a href="https://developer.mozilla.org/ja/docs/Web/API/Window/postMessage">postMessage</a>でJSON-RPCメッセージをやり取りできるようになっている。</p>
+
+<p>例えばMCPアプリが<code>tools/call</code>リクエストを送ると、MCPホストがそれをMCPサーバーに送って、結果をMCPアプリに戻してくれる。
+同様にMCPアプリから<code>resources/read</code>リクエストを送って、MCPホスト経由でMCPサーバーのリソースを読むこともできる。</p>
+
+<p>MCP標準のJSON-RPCメッセージの他、以下のような<a href="https://github.com/modelcontextprotocol/ext-apps/blob/v1.2.0/specification/2026-01-26/apps.mdx#mcp-apps-specific-messages">MCP Apps特有のメッセージ</a>もある。</p>
+
+<ul>
+<li><code>ui/open-link</code>: 指定したURLを開くことをMCPホストに要求する。MCPホストは、ブラウザで動いている場合は新タブで、そうでない場合はデフォルトブラウザを起動してそのURLを開く。</li>
+<li><code>ui/message</code>: MCPホストのチャットにメッセージを送る。ロールも指定できるので、ユーザーの代わりにチャットにメッセージを投稿できる。</li>
+<li><code>ui/update-model-context</code>: MCPホストのLLMのコンテクストにメッセージを送る。MCPホストはこのメッセージの中身は基本的にユーザーには見せなくて、ユーザーによる次のチャットメッセージと合わせてLLMに送信する。MCPアプリのUIで収集した情報でLLMのコンテクストを拡張するみたいなことができる。</li>
+</ul>
+
+<p>ここまでに挙げたJSON-RPCメッセージはMCPアプリからMCPホストへの方向のリクエストだけど、逆方向のMCPホストからMCPアプリへのメッセージもある。
+この方向のメッセージは今のところ通知だけで、以下のようなものがある。</p>
+
+<ul>
+<li>MCP標準通知
+
+<ul>
+<li><code>notifications/resources/list_changed</code></li>
+</ul></li>
+<li>MCP Apps特有の通知
+
+<ul>
+<li><code>ui/notifications/tool-input</code>: MCPアプリとのコネクション確立後、MCPツール実行のインプットを通知。</li>
+<li><code>ui/notifications/tool-result</code>: MCPアプリとのコネクション確立後、MCPツール実行のレスポンスを通知。</li>
+<li><code>ui/notifications/size-changed</code>: MCPアプリの画面サイズが変更されたことを通知する。</li>
+</ul></li>
+</ul>
+
+<p><br></p>
+
+<p>以上が、MCPホストとMCPアプリ間の通信の仕組みと、通信内容。</p>
+
+<p>このようなMCPホストとMCPアプリ間の通信を処理する、MCPホスト側のコンポーネントは、<strong>Appブリッジ</strong> と呼ばれる。</p>
+
+<h2 id="mcpホストとmcpアプリ間のコネクション確立時の通知の挙動">MCPホストとMCPアプリ間のコネクション確立時の通知の挙動</h2>
+
+<p><code>ui/notifications/tool-input</code>と<code>ui/notifications/tool-result</code>について、ちょっと仕様がわかりにくかったので調べた。</p>
+
+<p><a href="https://github.com/modelcontextprotocol/ext-apps/blob/v1.1.2/specification/2026-01-26/apps.mdx#notifications-host--view">MCP Appsの2026-01-26版の仕様</a>を読むと、これらはMCPアプリがMCPホストとのハンドシェイクを完了してコネクションを張ったあと、MCPホストが一回ずつだけ送ってくると書いてある。
+役割としては、「MCP Appsの仕組み」の図にあるMCPツールの呼び出しのインプットとレスポンスをMCPアプリに渡すというもの。</p>
+
+<p>だけど<a href="https://github.com/modelcontextprotocol/ext-apps/blob/v1.1.2/specification/2026-01-26/apps.mdx#3-interactive-phase">仕様書の別の個所のシーケンス図</a>を見ると、MCPアプリからのツール呼び出しについても<code>ui/notifications/tool-input</code>と<code>ui/notifications/tool-result</code>を送るように見える。
+インプットはMCPアプリ自身が送ったものなのでMCPアプリに通知しても意味ないし、レスポンスもツール呼び出しの戻り値として受け取れるので通知は不要。
+<a href="https://github.com/modelcontextprotocol/ext-apps">MCP Appsの公式SDKのソース</a>やそのもととなった<a href="https://github.com/MCP-UI-Org/mcp-ui">MCP UIのソース</a>を見ても、MCPアプリからのツール呼び出しに対してこれらの通知を送るような設計に見えない。</p>
+
+<p>MCP Apps対応のAIエージェントである<a href="https://block.github.io/goose/">Goose</a>や、<a href="https://github.com/modelcontextprotocol/ext-apps/blob/v1.2.0/examples/basic-host/README.md">MCP Apps SDK同梱のサンプルホスト</a>の挙動をみてもMCPアプリからのツール呼び出しに対しては<code>ui/notifications/tool-input</code>と<code>ui/notifications/tool-result</code>は送らないので、多分仕様書が間違ってる。</p>
+
+<h1 id="mcp-appsのセキュリティ">MCP Appsのセキュリティ</h1>
+
+<h2 id="sandbox-proxy">Sandbox Proxy</h2>
+
+<p>MCP Appsは上記のようにMCPホストのiframeで読み込まれるんだけど、iframeの中に悪意のあるコンテンツを表示されたり、iframeの中からホストのコンテンツを読み取られたり、悪意のあるツール呼び出しをされたりする危険性がある。</p>
+
+<p>このような危険性を軽減するため、MCP Appsを実装するホストには基本的に <strong>double-iframe sandboxアーキテクチャ</strong> の実装が要求される。</p>
+
+<p><img src="/images/mcp-apps-nasa-images/mcpApps-sandbox.svg" alt="mcpApps-sandbox.svg" /></p>
+
+<p>このアーキテクチャでは、MCPホストはUIリソースを取得したら、まず<a href="https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx#sandbox-proxy">Sandbox Proxy</a>(上図では、二つある<code>sandbox iframe</code>の外側の方)をレンダリングする。</p>
+
+<p>Sandbox ProxyはMCPホストのドメインと異なるURLをソースとするiframeで、<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/iframe#sandbox">sandbox属性</a>によって中のHTMLやJavaScriptがアクセスできる機能を制限したもの。
+HTMLドキュメント内ではJavaScriptの実行はできるけど、同一オリジンにしかアクセスできなくて、ポップアップを出したり、Cookieにアクセスしたり、フォームを送信したりすることはできない。</p>
+
+<h2 id="iframeのallow属性">iframeのallow属性</h2>
+
+<p>Sandbox Proxyは内部に別のiframe(上図の内側の<code>sandbox iframe</code>)を配置して、UIリソースのHTMLドキュメントをレンダリングする。
+以降の流れは上の「MCP Appsの仕組み」に書いた通りだけど、セキュリティの観点では、このiframeの<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/iframe#allow">allow属性</a>にUIリソースオブジェクトの<code>permissions</code>の設定が反映されるというところが重要。</p>
+
+<p>MCPアプリはallow属性で許可した機能にしかアクセスできないわけだけど、MCPホストはMCPサーバーが返してきた<code>permissions</code>を精査して、ユーザーの同意をとったりして、安全な機能だけをMCPアプリにアクセス許可することができる。</p>
+
+<h2 id="content-security-policy-csp">Content Security Policy (CSP)</h2>
+
+<p>iframeの<code>allow</code>属性に加えて、UIリソースのHTMLドキュメントには<a href="https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/CSP">Content Security Policy (CSP)</a>も設定されて、読み込めるリソースを制限される。</p>
+
+<p>このCSPには、UIリソースオブジェクトの<code>csp</code>の設定が反映され、そこで許可したドメインに対してしか、<code>fetch</code>でアクセスしたり、スクリプトなどのリソースをダウンロードしたりできない。</p>
+
+<p>UIリソースのHTMLドキュメントにCSPを設定する手段はプロトコルでは特に定められてないけど、Gooseの実装では以下のようにSandbox ProxyのiframeのHTMLドキュメントの<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/meta/http-equiv"><meta> http-equiv属性</a>で設定していた。
+(<code>https://images-assets.nasa.gov</code>は<code>csp.resourceDomains</code>で許可したオリジン。)</p>
+<div class="highlight"><pre style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-html" data-lang="html">&lt;<span style="color:#6ab825;font-weight:bold">meta</span>
+  <span style="color:#bbb">http-equiv</span>=<span style="color:#ed9d13">&#34;Content-Security-Policy&#34;</span>
+  <span style="color:#bbb">content</span>=<span style="color:#ed9d13">&#34;default-src &#39;none&#39;;
+</span><span style="color:#ed9d13">    script-src &#39;self&#39; &#39;unsafe-inline&#39; https://images-assets.nasa.gov;
+</span><span style="color:#ed9d13">    script-src-elem &#39;self&#39; &#39;unsafe-inline&#39; https://images-assets.nasa.gov;
+</span><span style="color:#ed9d13">    style-src &#39;self&#39; &#39;unsafe-inline&#39; https://images-assets.nasa.gov;
+</span><span style="color:#ed9d13">    style-src-elem &#39;self&#39; &#39;unsafe-inline&#39; https://images-assets.nasa.gov;
+</span><span style="color:#ed9d13">    connect-src &#39;self&#39;;
+</span><span style="color:#ed9d13">    img-src &#39;self&#39; data: blob: https://images-assets.nasa.gov;
+</span><span style="color:#ed9d13">    font-src &#39;self&#39; https://images-assets.nasa.gov;
+</span><span style="color:#ed9d13">    media-src &#39;self&#39; data: blob: https://images-assets.nasa.gov;
+</span><span style="color:#ed9d13">    frame-src &#39;none&#39;;
+</span><span style="color:#ed9d13">    object-src &#39;none&#39;;
+</span><span style="color:#ed9d13">    base-uri &#39;self&#39;&#34;</span>
+&gt;</code></pre></div>
+<p>Gooseの実装ではUIリソースのHTMLドキュメントをiframeの<code>srcdoc</code>でレンダリングするため、親のSandbox Proxyのドキュメントの一部(同一オリジン)という扱いになり、上記CSPが継承されて適用される、という寸法。</p>
+
+<p>因みに、<a href="https://github.com/modelcontextprotocol/ext-apps/tree/v1.2.2/examples/basic-host">MCP公式SDKのサンプル</a>では、Sandbox ProxyのサーバーのレスポンスのHTTPヘッダーでCSPを設定して、内側のiframeには<code>srcdoc</code>の代わりに<code>document.write</code>でHTMLドキュメントを書き込む実装になっている。
+これでもUIリソースのHTMLドキュメントにCSP設定が継承される。</p>
+
+<p>iframeの<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/iframe#csp">csp属性</a>がexperimentalじゃなくなったらそっちで設定するようになるのかも。</p></div>
+
+        <section class="share-buttons">
+          <div class="fb-share-button share-button" data-href="https://www.kaitoy.xyz/2026/03/21/mcp-apps-nasa-images/" data-layout="button_count" data-size="small"><a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fplugins%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">シェア</a></div>
+          <div class="share-button">
+            <a href="https://twitter.com/share?ref_src=twsrc%5Etfw" class="twitter-share-button" data-text="MCP Apps詳解 ― MCPで宇宙を見た" data-url="https://www.kaitoy.xyz/2026/03/21/mcp-apps-nasa-images/" data-show-count="true" data-count="horizontal">Tweet</a>
+          </div>
+          <div class="share-button">
+            <a href="https://b.hatena.ne.jp/entry/" class="hatena-bookmark-button" data-hatena-bookmark-layout="basic-label-counter" data-hatena-bookmark-lang="ja" title="このエントリーをはてなブックマークに追加"><img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="このエントリーをはてなブックマークに追加" width="20" height="20" style="border: none;" /></a><script type="text/javascript" src="https://b.st-hatena.com/js/bookmark_button.js" charset="utf-8" async="async"></script>
+          </div>
+        </section>
+    </div>
+
+    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-6244473643910448"
+         data-ad-slot="1845600530"
+         data-ad-format="auto"></ins>
+    <script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+
+    <section class="tbd-pagination">
+      <div class="row">
+        <div class="col-sm-6">
+          <div class="prev">
+            
+            <a href="https://www.kaitoy.xyz/2026/01/03/zundoko-mcp-server-4/">
+              <i class="fa fa-angle-left"></i>
+              ズンドコキヨシ with MCP - MCPの機能全部盛り (その4: Progress編)
+            </a>
+            
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="next text-right">
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    
+
+    
+
+        <h4 class="page-header">Related</h4>
+
+        <div class="related-links">
+           <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2026/01/03/zundoko-mcp-server-4/">ズンドコキヨシ with MCP - MCPの機能全部盛り (その4: Progress編)</a></h4>
+    <h5>Sat, Jan 3, 2026</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/mcp"><kbd class="item-tag">MCP</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/llm"><kbd class="item-tag">LLM</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/zundoko"><kbd class="item-tag">zundoko</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/fastmcp"><kbd class="item-tag">FastMCP</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2026/01/01/zundoko-mcp-server-3/">ズンドコキヨシ with MCP - MCPの機能全部盛り (その3: Sampling編)</a></h4>
+    <h5>Thu, Jan 1, 2026</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/mcp"><kbd class="item-tag">MCP</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/llm"><kbd class="item-tag">LLM</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/zundoko"><kbd class="item-tag">zundoko</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/fastmcp"><kbd class="item-tag">FastMCP</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2025/12/29/zundoko-mcp-server-2/">ズンドコキヨシ with MCP - MCPの機能全部盛り (その2: Elicitation編)</a></h4>
+    <h5>Mon, Dec 29, 2025</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/mcp"><kbd class="item-tag">MCP</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/llm"><kbd class="item-tag">LLM</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/zundoko"><kbd class="item-tag">zundoko</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/fastmcp"><kbd class="item-tag">FastMCP</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2025/12/21/zundoko-mcp-server-1/">ズンドコキヨシ with MCP - MCPの機能全部盛り (その1: 基本機能編)</a></h4>
+    <h5>Sun, Dec 21, 2025</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/mcp"><kbd class="item-tag">MCP</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/llm"><kbd class="item-tag">LLM</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/zundoko"><kbd class="item-tag">zundoko</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/fastmcp"><kbd class="item-tag">FastMCP</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2025/11/23/all-about-mcp/">ツールだけじゃない。MCPの全機能を完全に理解する</a></h4>
+    <h5>Sun, Nov 23, 2025</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/mcp"><kbd class="item-tag">MCP</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/llm"><kbd class="item-tag">LLM</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2024/08/20/langgraph-zundoko-agent/">ズンドコキヨシ with LangGraph/LangChain - ズンドコキヨシするLLMマルチエージェントをつくった</a></h4>
+    <h5>Tue, Aug 20, 2024</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/groq"><kbd class="item-tag">Groq</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/openai"><kbd class="item-tag">OpenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/gpt"><kbd class="item-tag">GPT</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/langchain"><kbd class="item-tag">LangChain</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/langgraph"><kbd class="item-tag">LangGraph</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/zundoko"><kbd class="item-tag">zundoko</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2024/07/24/langchain-k8s-agent/">LangChainのAgentでKubernetes操作は楽になるのか</a></h4>
+    <h5>Wed, Jul 24, 2024</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/openai"><kbd class="item-tag">OpenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/gpt"><kbd class="item-tag">GPT</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/langchain"><kbd class="item-tag">LangChain</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2024/07/07/pgvector-opsi-agent/">LangChainとPostgreSQL (pgvector)でRAGを作る</a></h4>
+    <h5>Sun, Jul 7, 2024</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/ops-i"><kbd class="item-tag">Ops I</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/rag"><kbd class="item-tag">rag</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/openai"><kbd class="item-tag">OpenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/gpt"><kbd class="item-tag">GPT</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/langchain"><kbd class="item-tag">LangChain</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/langserve"><kbd class="item-tag">langserve</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/postgresql"><kbd class="item-tag">postgresql</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2024/06/24/is-copilot-good/">GitHub Copilotは本当に生産性を上げてくれたのか?</a></h4>
+    <h5>Mon, Jun 24, 2024</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/copilot"><kbd class="item-tag">copilot</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2024/06/14/langserve-opsi-agent/">Webマニュアルから知識を得るLangChainのRAGをLangServeでWebサーバにする</a></h4>
+    <h5>Fri, Jun 14, 2024</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/ops-i"><kbd class="item-tag">Ops I</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/rag"><kbd class="item-tag">rag</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/openai"><kbd class="item-tag">OpenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/gpt"><kbd class="item-tag">GPT</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/langchain"><kbd class="item-tag">LangChain</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/langserve"><kbd class="item-tag">langserve</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2024/06/04/langchain-opsi-agent/">Webマニュアルから知識を得るRAGをLangChainで作る</a></h4>
+    <h5>Tue, Jun 4, 2024</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/ops-i"><kbd class="item-tag">Ops I</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/rag"><kbd class="item-tag">rag</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/openai"><kbd class="item-tag">OpenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/gpt"><kbd class="item-tag">GPT</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/langchain"><kbd class="item-tag">LangChain</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2024/04/28/ai-copyright-jp/">AIと著作権</a></h4>
+    <h5>Sun, Apr 28, 2024</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/copyright"><kbd class="item-tag">copyright</kbd></a>
+    
+
+</div>
+  <div class="item">
+
+    
+    
+    
+
+    
+    
+
+    <h4 class="post-title"><a href="/2024/01/07/gpt-crawler/">GPT CrawlerとOpenAI Assistantsでシュッと作るAIアシスタント</a></h4>
+    <h5>Sun, Jan 7, 2024</h5>
+    
+    <a href="https://www.kaitoy.xyz/tags/ops-i"><kbd class="item-tag">Ops I</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/gpt"><kbd class="item-tag">GPT</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/openai"><kbd class="item-tag">OpenAI</kbd></a>
+    
+    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    
+
+</div>
+ 
+        </div>
+    
+
+    
+
+        <h4 class="page-header">Comments</h4>
+
+        <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "kaitoy-tobedecided" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+    
+
+</main>
+
+        <footer>
+
+            <p class="copyright text-muted">&copy; 2015 Kaito Yamada. Powered by <a href="https://gohugo.io">Hugo</a> and <a href="https://github.com/calintat/minimal">Minimal</a></p>
+
+        </footer>
+
+        <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+    </body>
+
+</html>
+
