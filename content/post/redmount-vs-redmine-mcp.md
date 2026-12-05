@@ -17,6 +17,8 @@ AIエージェントにアプリのデータをいじらせたいとき、普通
 
 <br>
 
+これは、Qiitaの[エージェントと開発する Advent Calendar 2026](https://qiita.com/advent-calendar/2026/ai-collabo-engineering)の5日目の記事である。
+
 なお、この記事には生成AIの出力が含まれる。
 
 {{< google-adsense >}}
