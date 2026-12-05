@@ -4,6 +4,7 @@ title = "アプリ-エージェント間のインターフェースはMCPより�
 date = "2026-12-05T14:00:30+09:00"
 tags = ["Redmine", "MCP", "FUSE", "GenAI", "LLM", "Claude Code"]
 draft = false
+cover = "redmount-vs-redmine-mcp/redmount-vs-redmine-mcp.svg"
 slug = "redmount-vs-redmine-mcp"
 highlight = true
 highlightStyle = "monokai"
