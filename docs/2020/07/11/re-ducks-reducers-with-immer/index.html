@@ -17,17 +17,18 @@
   
   <meta property="og:description" content="2018年後半にスクラッチから作ったReactとReduxのプロジェクトテンプレートを2020年版として色々アップデートしているなかで、re-ducksパターンに則ってステート管理のモジュール構成を整理しなおしたり、ステート管理に使うライブラリを見直したりした。
 この記事では、前回に続いて、React-Redux、Redux Saga、immer、normalizr、reselectを使ったre-ducksパターンの実践について書く。
-言語はTypeScript。
-">
+言語はTypeScript。">
   <meta name="description" content="2018年後半にスクラッチから作ったReactとReduxのプロジェクトテンプレートを2020年版として色々アップデートしているなかで、re-ducksパターンに則ってステート管理のモジュール構成を整理しなおしたり、ステート管理に使うライブラリを見直したりした。
 この記事では、前回に続いて、React-Redux、Redux Saga、immer、normalizr、reselectを使ったre-ducksパターンの実践について書く。
-言語はTypeScript。
-">
+言語はTypeScript。">
   
   
   <meta property="og:image" content="https://www.kaitoy.xyz/images/immer-logo.png">
   <meta property="article:published_time" content="2020-07-11T17:33:12&#43;09:00">
   <meta property="article:modified_time" content="2020-07-25T18:13:42&#43;09:00">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Kaito Yamada","url":"https://www.kaitoy.xyz/about/"},"dateModified":"2020-07-25T18:13:42+09:00","datePublished":"2020-07-11T17:33:12+09:00","description":"2018年後半にスクラッチから作ったReactとReduxのプロジェクトテンプレートを2020年版として色々アップデートしているなかで、re-ducksパターンに則ってステート管理のモジュール構成を整理しなおしたり、ステート管理に使うライブラリを見直したりした。\nこの記事では、前回に続いて、React-Redux、Redux Saga、immer、normalizr、reselectを使ったre-ducksパターンの実践について書く。\n言語はTypeScript。","headline":"Reduxのモジュールアーキテクチャパターンre-ducksの実践 ― Reducer with immer","image":"https://www.kaitoy.xyz/images/immer-logo.png","mainEntityOfPage":"https://www.kaitoy.xyz/2020/07/11/re-ducks-reducers-with-immer/"}
+  </script>
 
 
 
@@ -39,7 +40,7 @@
         <style>
 
     html body {
-        font-family: 'Noto Sans JP', sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
         background-color: #fefefe;
     }
 
@@ -57,22 +58,6 @@
 
 
 
-
-<script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
-<script>
-  var webFontConfig = {
-    google: {
-      families: ['Noto Sans JP:400,700:japanese'],
-      active: function() {
-        sessionStorage.fonts = true;
-      }
-    },
-    timeout: 3000
-  };
-  WebFont.load(webFontConfig);
-</script>
-
-
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/styles/monokai.min.css"> 
 
 
@@ -83,11 +68,11 @@
  
 
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/highlight.min.js"></script>
 
     
 
-    <script>hljs.initHighlightingOnLoad();</script>
+    <script>document.addEventListener('DOMContentLoaded', function() { hljs.initHighlighting(); });</script>
 
 
 
@@ -95,13 +80,10 @@
 
 
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 
 
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-
-
-
+<script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
 
 
@@ -110,7 +92,10 @@
 
 
 
-<script>$(document).on('click', function() { $('.collapse').collapse('hide'); })</script>
+
+
+
+<script>document.addEventListener('DOMContentLoaded', function() { $(document).on('click', function() { $('.collapse').collapse('hide'); }); });</script>
  <meta name="generator" content="Hugo 0.172.0">
         
         
@@ -234,7 +219,6 @@
         <br> <div class="text-justify"><p><a href="https://www.kaitoy.xyz/2018/11/26/creating-react-redux-app-from-scratch-11/">2018年後半</a>にスクラッチから作った<a href="https://github.com/kaitoy/react-redux-scaffold">ReactとReduxのプロジェクトテンプレート</a>を2020年版として色々アップデートしているなかで、<a href="https://github.com/alexnm/re-ducks">re-ducks</a>パターンに則ってステート管理のモジュール構成を整理しなおしたり、ステート管理に使うライブラリを見直したりした。</p>
 <p>この記事では、<a href="https://www.kaitoy.xyz/2020/07/05/re-ducks-actions/">前回</a>に続いて、<a href="https://react-redux.js.org/">React-Redux</a>、<a href="https://redux-saga.js.org/">Redux Saga</a>、<a href="https://immerjs.github.io/immer/docs/introduction">immer</a>、<a href="https://github.com/paularmstrong/normalizr">normalizr</a>、<a href="https://github.com/reduxjs/reselect">reselect</a>を使ったre-ducksパターンの実践について書く。</p>
 <p>言語は<a href="https://www.typescriptlang.org/">TypeScript</a>。</p>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 
 <ins class="adsbygoogle"
      style="display:block"
@@ -522,7 +506,6 @@ default節で<code>console.log(action)</code>しておくと、Actionがじゃ�
         </section>
     </div>
 
-    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <ins class="adsbygoogle"
          style="display:block"
          data-ad-client="ca-pub-6244473643910448"

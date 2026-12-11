@@ -47,7 +47,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="{{ .Title }} | {{ .Site.Title }}">
   <title>{{ .Title }} | {{ .Site.Title }}</title>
-  {{ $desc := .Description | default (.Summary | plainify | htmlUnescape) }}
+  {{ $desc := .Description | default (.Summary | plainify | htmlUnescape) | strings.TrimSpace }}
   <meta property="og:description" content="{{ $desc }}">
   <meta name="description" content="{{ $desc }}">
   {{/* SNSはSVGのOGP画像を表示できないので、同名のPNGを使う */}}
@@ -55,5 +55,18 @@
   <meta property="og:image" content="{{ printf "images/%s" $img | absURL }}">
   <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
   <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+  <script type="application/ld+json">
+  {{ dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $desc
+    "image" (printf "images/%s" $img | absURL)
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "mainEntityOfPage" .Permalink
+    "author" (dict "@type" "Person" "name" .Site.Params.author "url" ("about/" | absURL))
+    | jsonify | safeJS }}
+  </script>
 
 {{ end }}

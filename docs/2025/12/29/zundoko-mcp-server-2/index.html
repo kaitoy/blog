@@ -16,16 +16,17 @@
   <title>ズンドコキヨシ with MCP - MCPの機能全部盛り (その2: Elicitation編) | To Be Decided</title>
   
   <meta property="og:description" content="MCPの(ほぼ)全機能を実装したズンドコMCPサーバーをFastMCP 2.0で実装し、MCPを完全に理解した話の続き。 前回の記事はこれ。
-今回は主にMCPクライアント機能のElicitationの実装について。
-">
+今回は主にMCPクライアント機能のElicitationの実装について。">
   <meta name="description" content="MCPの(ほぼ)全機能を実装したズンドコMCPサーバーをFastMCP 2.0で実装し、MCPを完全に理解した話の続き。 前回の記事はこれ。
-今回は主にMCPクライアント機能のElicitationの実装について。
-">
+今回は主にMCPクライアント機能のElicitationの実装について。">
   
   
   <meta property="og:image" content="https://www.kaitoy.xyz/images/fastmcp.png">
   <meta property="article:published_time" content="2025-12-29T16:57:46&#43;09:00">
-  <meta property="article:modified_time" content="2026-01-01T18:41:29&#43;09:00">
+  <meta property="article:modified_time" content="2026-12-11T23:21:50&#43;09:00">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Kaito Yamada","url":"https://www.kaitoy.xyz/about/"},"dateModified":"2026-12-11T23:21:50+09:00","datePublished":"2025-12-29T16:57:46+09:00","description":"MCPの(ほぼ)全機能を実装したズンドコMCPサーバーをFastMCP 2.0で実装し、MCPを完全に理解した話の続き。 前回の記事はこれ。\n今回は主にMCPクライアント機能のElicitationの実装について。","headline":"ズンドコキヨシ with MCP - MCPの機能全部盛り (その2: Elicitation編)","image":"https://www.kaitoy.xyz/images/fastmcp.png","mainEntityOfPage":"https://www.kaitoy.xyz/2025/12/29/zundoko-mcp-server-2/"}
+  </script>
 
 
 
@@ -37,7 +38,7 @@
         <style>
 
     html body {
-        font-family: 'Noto Sans JP', sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
         background-color: #fefefe;
     }
 
@@ -55,22 +56,6 @@
 
 
 
-
-<script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
-<script>
-  var webFontConfig = {
-    google: {
-      families: ['Noto Sans JP:400,700:japanese'],
-      active: function() {
-        sessionStorage.fonts = true;
-      }
-    },
-    timeout: 3000
-  };
-  WebFont.load(webFontConfig);
-</script>
-
-
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/styles/monokai.min.css"> 
 
 
@@ -81,24 +66,22 @@
  
 
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/highlight.min.js"></script>
 
-     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/languages/python.min.js"></script>  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/languages/console.min.js"></script>  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/languages/diff.min.js"></script> 
+     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/languages/python.min.js"></script>  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/languages/console.min.js"></script>  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/languages/diff.min.js"></script> 
 
-    <script>hljs.initHighlightingOnLoad();</script>
-
-
+    <script>document.addEventListener('DOMContentLoaded', function() { hljs.initHighlighting(); });</script>
 
 
 
 
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 
 
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 
 
+<script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
 
 
@@ -108,7 +91,9 @@
 
 
 
-<script>$(document).on('click', function() { $('.collapse').collapse('hide'); })</script>
+
+
+<script>document.addEventListener('DOMContentLoaded', function() { $(document).on('click', function() { $('.collapse').collapse('hide'); }); });</script>
  <meta name="generator" content="Hugo 0.172.0">
         
         
@@ -238,7 +223,6 @@
 <blockquote class="twitter-tweet" data-lang="ja"><p lang="ja" dir="ltr">Javaの講義、試験が「自作関数を作り記述しなさい」って問題だったから<br>「ズン」「ドコ」のいずれかをランダムで出力し続けて「ズン」「ズン」「ズン」「ズン」「ドコ」の配列が出たら「キ・ヨ・シ！」って出力した後終了って関数作ったら満点で単位貰ってた</p>&mdash; てくも (@kumiromilk) <a href="https://twitter.com/kumiromilk/status/707437861881180160">2016年3月9日</a></blockquote>
 <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
 <p>なお、この記事には生成AIの出力が含まれる。</p>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 
 <ins class="adsbygoogle"
      style="display:block"
@@ -460,7 +444,6 @@ Elicitationのメソッドは<a href="https://gofastmcp.com/servers/elicitation#
         </section>
     </div>
 
-    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <ins class="adsbygoogle"
          style="display:block"
          data-ad-client="ca-pub-6244473643910448"

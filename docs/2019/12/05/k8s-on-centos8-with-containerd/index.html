@@ -18,18 +18,19 @@
   <meta property="og:description" content="この記事は Kubernetes Advent Calendar 2019 の5日目の記事です。
 最近(というほどでもないけど)CentOS 8がでたのでKubernetesクラスタを作った話。
 結論から言うと、CentOS 7と比べて、pythonコマンドが無くなったのと、iptablesがデフォルトでnf_tablesを使うようになったのと、YumがDNFになったのに対応するくらいでいけた。
-ついでに、RHEL 8でDockerパッケージが配布されなくなったので、そのあたりを見越して脱Dockerもした。
-">
+ついでに、RHEL 8でDockerパッケージが配布されなくなったので、そのあたりを見越して脱Dockerもした。">
   <meta name="description" content="この記事は Kubernetes Advent Calendar 2019 の5日目の記事です。
 最近(というほどでもないけど)CentOS 8がでたのでKubernetesクラスタを作った話。
 結論から言うと、CentOS 7と比べて、pythonコマンドが無くなったのと、iptablesがデフォルトでnf_tablesを使うようになったのと、YumがDNFになったのに対応するくらいでいけた。
-ついでに、RHEL 8でDockerパッケージが配布されなくなったので、そのあたりを見越して脱Dockerもした。
-">
+ついでに、RHEL 8でDockerパッケージが配布されなくなったので、そのあたりを見越して脱Dockerもした。">
   
   
   <meta property="og:image" content="https://www.kaitoy.xyz/images/kubernetes.png">
   <meta property="article:published_time" content="2019-12-05T00:23:16&#43;09:00">
   <meta property="article:modified_time" content="2024-08-20T23:27:43&#43;09:00">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Kaito Yamada","url":"https://www.kaitoy.xyz/about/"},"dateModified":"2024-08-20T23:27:43+09:00","datePublished":"2019-12-05T00:23:16+09:00","description":"この記事は Kubernetes Advent Calendar 2019 の5日目の記事です。\n最近(というほどでもないけど)CentOS 8がでたのでKubernetesクラスタを作った話。\n結論から言うと、CentOS 7と比べて、pythonコマンドが無くなったのと、iptablesがデフォルトでnf_tablesを使うようになったのと、YumがDNFになったのに対応するくらいでいけた。\nついでに、RHEL 8でDockerパッケージが配布されなくなったので、そのあたりを見越して脱Dockerもした。","headline":"Kubernetes 1.16 のクラスタを CentOS 8 と containerd で構築する","image":"https://www.kaitoy.xyz/images/kubernetes.png","mainEntityOfPage":"https://www.kaitoy.xyz/2019/12/05/k8s-on-centos8-with-containerd/"}
+  </script>
 
 
 
@@ -41,7 +42,7 @@
         <style>
 
     html body {
-        font-family: 'Noto Sans JP', sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
         background-color: #fefefe;
     }
 
@@ -59,22 +60,6 @@
 
 
 
-
-<script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
-<script>
-  var webFontConfig = {
-    google: {
-      families: ['Noto Sans JP:400,700:japanese'],
-      active: function() {
-        sessionStorage.fonts = true;
-      }
-    },
-    timeout: 3000
-  };
-  WebFont.load(webFontConfig);
-</script>
-
-
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/styles/monokai.min.css"> 
 
 
@@ -85,11 +70,11 @@
  
 
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.10/highlight.min.js"></script>
 
     
 
-    <script>hljs.initHighlightingOnLoad();</script>
+    <script>document.addEventListener('DOMContentLoaded', function() { hljs.initHighlighting(); });</script>
 
 
 
@@ -97,13 +82,10 @@
 
 
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 
 
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-
-
-
+<script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
 
 
@@ -112,7 +94,10 @@
 
 
 
-<script>$(document).on('click', function() { $('.collapse').collapse('hide'); })</script>
+
+
+
+<script>document.addEventListener('DOMContentLoaded', function() { $(document).on('click', function() { $('.collapse').collapse('hide'); }); });</script>
  <meta name="generator" content="Hugo 0.172.0">
         
         
@@ -233,7 +218,6 @@
 <p>最近(というほどでもないけど)CentOS 8がでたのでKubernetesクラスタを作った話。</p>
 <p>結論から言うと、CentOS 7と比べて、pythonコマンドが無くなったのと、iptablesがデフォルトでnf_tablesを使うようになったのと、YumがDNFになったのに対応するくらいでいけた。</p>
 <p>ついでに、RHEL 8でDockerパッケージが配布されなくなったので、そのあたりを見越して脱Dockerもした。</p>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 
 <ins class="adsbygoogle"
      style="display:block"
@@ -419,7 +403,6 @@ Red Hatとしては、代わりに自製の<a href="https://podman.io/">Podman</
         </section>
     </div>
 
-    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
     <ins class="adsbygoogle"
          style="display:block"
          data-ad-client="ca-pub-6244473643910448"
