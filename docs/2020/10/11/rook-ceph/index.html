@@ -277,14 +277,14 @@ Ceph v11ではオプショナルだったけど、Ceph v12からほぼ必須の�
 <p>オブジェクトストレージ。AWSのS3やOpenStackのSwiftと互換性がある。RADOSGWとも呼ばれる。</p>
 </li>
 </ul>
-<p><img src="https://docs.ceph.com/docs/master/_images/stack.png" alt="ceph"></p>
+<p><img src="https://docs.ceph.com/docs/master/_images/stack.png" alt="ceph" loading="lazy" decoding="async"></p>
 <br>
 <p>KubernetesのPodにマウントするストレージとしてはCephFSかRBDが使えるけど、CephFSのボリュームは複数のノードのPodでマウントできるのに対し、RBDのは単一のNodeでしかマウントできないので、CephFSのほうがユースケース広そう。</p>
 <p>なので今回はCephFSを試す。</p>
 <h2 id="cephfs">CephFS</h2>
 <p>CephFSはPOSIX互換のファイルシステムで、スケーラブルで高性能。
 性能を確保するために、ファイルの実態のI/Oを担当するOSDとは別に、ファイルのメタデータを扱うMDS (Metadata Server)というデーモンが動くアーキテクチャになっている。</p>
-<p><img src="https://docs.ceph.com/docs/master/_images/cephfs-architecture.svg" alt="cephfs"></p>
+<p><img src="https://docs.ceph.com/docs/master/_images/cephfs-architecture.svg" alt="cephfs" loading="lazy" decoding="async"></p>
 <h2 id="pool">Pool</h2>
 <p>PoolはCephのCeph Storage Clusterを論理的に分割するもの。
 Poolごとにデータの冗長性などの設定やCluster Mapが分けられる。</p>
@@ -622,15 +622,15 @@ MDSはActiveとStandyの二つのPodで動く。</p>
 <p>以下のコマンドを実行すると、<code>https://&lt;ノードのIPアドレス&gt;:8443</code>でCephダッシュボードにアクセスできるようになる。</p>
 <div class="highlight"><pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span><span style="color:#ccc">[root]# kubectl port-forward -n rook-ceph --address 0.0.0.0 svc/rook-ceph-mgr-dashboard  8443:8443
 </span></span></span></code></pre></div><p>Cephダッシュボードにアクセスするとログイン画面が出る。</p>
-<p><img src="/images/rook-ceph/ceph-dashboard-login.png" alt="ceph-dashboard-login.png"></p>
+<p><img src="/images/rook-ceph/ceph-dashboard-login.png" alt="ceph-dashboard-login.png" width="898" height="487" loading="lazy" decoding="async"></p>
 <p>Usernameは<code>admin</code>で、Passwordは以下のコマンドで取得できる文字列を入れるとログインできる。</p>
 <div class="highlight"><pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span><span style="color:#ccc">[root]# kubectl get -n rook-ceph secret rook-ceph-dashboard-password -o jsonpath=&#39;{.data.password}&#39;| base64 -d &amp;&amp; echo
 </span></span></span></code></pre></div><p>ログインすると以下のような画面になる。
 MON、OSD、MGR、MDSがちゃんと動いていそうなことが見てとれる。</p>
-<p><img src="/images/rook-ceph/ceph-dashboard.png" alt="ceph-dashboard.png"></p>
+<p><img src="/images/rook-ceph/ceph-dashboard.png" alt="ceph-dashboard.png" width="1055" height="525" loading="lazy" decoding="async"></p>
 <p>サイドバーのPoolsを開くと、CephFSのPoolである<code>myfs-data0</code> (実データ用)と<code>myfs-metadata</code> (メタデータ用)のPoolができていることが分かる。
 Pool名のプレフィックスの<code>myfs</code>は前節で作ったCephFilesystemのリソース名。</p>
-<p><img src="/images/rook-ceph/pools.png" alt="pools.png"></p>
+<p><img src="/images/rook-ceph/pools.png" alt="pools.png" width="1052" height="462" loading="lazy" decoding="async"></p>
 <h3 id="cephfsのstorageclassを登録">CephFSのStorageClassを登録</h3>
 <p>CephFSのPVは、CephFSを要求するPVCを作るとcsi-cephfsplugin-provisionerが作ってくれる。
 CephFSを要求するPVCには、プロビジョナに<code>rook-ceph.cephfs.csi.ceph.com</code>を指定した<a href="https://rook.github.io/docs/rook/v1.4/ceph-filesystem.html#provision-storage">StorageClassを使う必要がある</a>ので、まずそのStorageClassを作る。</p>

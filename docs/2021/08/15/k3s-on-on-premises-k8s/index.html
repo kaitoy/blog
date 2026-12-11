@@ -235,7 +235,7 @@ k3sのバイナリにはetcdも組み込まれていて、etcdに切り替えて
 <p>k3sには大きくserverコマンドとagentコマンドがある。
 serverでKubernetesのマスタコンポーネントを起動して、agentでノードコンポーネントを起動する感じ。</p>
 <p>公式サイトのアーキテクチャダイアグラム:
-<img src="https://k3s.io/images/how-it-works-k3s.svg" alt="k3s-architecture"></p>
+<img src="https://k3s.io/images/how-it-works-k3s.svg" alt="k3s-architecture" loading="lazy" decoding="async"></p>
 <p>この図で、Tunnel Proxyというのはk3s独自のコンポーネント。
 マニュアルには説明がないんだけど、<a href="https://www.suse.com/c/rancher_blog/introduction-to-k3s/#k3s-architecture">Rancherブログ</a>と<a href="https://github.com/k3s-io/k3s/blob/v1.21.3%2Bk3s1/pkg/agent/proxy/apiproxy.go">ソース</a>を見た感じでは、kube-apiserverからkubeletへの通信(e.g. <code>kubectl logs</code>、<code>kubectl exec</code>)のためのリバーストンネリングをしたり、KubernetesのAPIやk3sのAPIに対するロードバランシングをするものっぽい。
 前者は、ファイアウォールとかNATによってkube-apiserverからkubeletへの通信が阻まれている環境でうれしい。
@@ -243,7 +243,7 @@ serverでKubernetesのマスタコンポーネントを起動して、agentで�
 <p>ノードコンポーネントからkube-apiserverに通信するとき、kube-apiserverがバインドしたポートじゃなくて、Tunnel Proxyがバインドしたポートにつなぐ形になるので、k3sクラスタ構築時に注意する必要がある。</p>
 <h2 id="今回構築したい構成">今回構築したい構成</h2>
 <p>k3sは、<code>k3s server</code>というコマンドを実行するだけでagentも起動してクラスタを構成し、CoreDNSとかのインフラ的Podもデプロイしてくれて手軽に使えるんだけど、今回は以下のような構成でserverをKubernetes上で動かし、agentを別のホストで動かすというのをやりたい。</p>
-<p><img src="/images/k3s-on-on-premises-k8s/k3s_cluster.png" alt="k3s_cluster.png"></p>
+<p><img src="/images/k3s-on-on-premises-k8s/k3s_cluster.png" alt="k3s_cluster.png" width="729" height="294" loading="lazy" decoding="async"></p>
 <p>この構成は、Kubernetesの特定のワークロードだけ特定のノード(上の図で言うとVM-2)で動かしたいような用途を想定したもの。
 そういうワークロードを、Kubernetesの代わりにk3sにデプロイすることで、k3sの方のノードで動かせる。</p>
 <p>単にPodを動かすノードを指定したいなら<a href="https://kubernetes.io/ja/docs/tasks/configure-pod-container/assign-pods-nodes-using-node-affinity/">Node Affinity</a>でもいいんだけど、セキュリティなどの都合上、そのノードをKubernetesクラスタにはjoinさせたくなかったり、KubernetesのAPIをそのノードのネットワークにさらしたくなかったりするとき、Podで隔離したk3s serverをそのノード用に使えるという点が上記構成のポイント。</p>

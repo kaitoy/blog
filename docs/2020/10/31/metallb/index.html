@@ -230,19 +230,19 @@
 
 <h2 id="そもそもloadbalancerタイプのserviceとは">そもそもLoadBalancerタイプのServiceとは</h2>
 <p>Kubernetesクラスタで動くPodにアクセスするには、まずServiceにアクセスして、ServiceからPodにルーティングされる、という形になるんだけど、デフォルトだとServiceのタイプがClusterIPで、クラスタ上のPodとかノードのホストからしかアクセスできない。</p>
-<p><img src="/images/metallb/cluster_ip.png" alt="cluster_ip.png"></p>
+<p><img src="/images/metallb/cluster_ip.png" alt="cluster_ip.png" width="370" height="445" loading="lazy" decoding="async"></p>
 <p>Serviceを<a href="https://kubernetes.io/docs/concepts/services-networking/service/#nodeport">NodePort</a>タイプにすることでクラスタ外部からもアクセスできるようになる。
 NodePortにすると、Serviceに指定したポートがクラスタの各ノードで開いて、それらどのポートにアクセスしてもそのServiceにアクセスできるようになる。</p>
-<p><img src="/images/metallb/node_port.png" alt="node_port.png"></p>
+<p><img src="/images/metallb/node_port.png" alt="node_port.png" width="370" height="465" loading="lazy" decoding="async"></p>
 <p>NodePortでクラスタ外部からアクセスできるようにはなるんだけど、ノードが落ちたり増えたり減ったりすることを考えると、クライアントはどのノードにアクセスすればいいかわからない。
 なので、普通はノードの手前にロードバランサをおいて、クライアントからのリクエストをロードバランサが適切なノードにルーティングする形にする必要がある。</p>
-<p><img src="/images/metallb/node_port_with_lb.png" alt="node_port_with_lb.png"></p>
+<p><img src="/images/metallb/node_port_with_lb.png" alt="node_port_with_lb.png" width="748" height="601" loading="lazy" decoding="async"></p>
 <p>NodePortとロードバランサを組み合わせる場合、ロードバランサにノードの生死監視をいい感じにさせたり、ノード追加、削除に応じてロードバランサに設定したりする必要があるのが手間。
 この設定をKubernetesの機能としてよろしくやってくれるのが<a href="https://kubernetes.io/docs/concepts/services-networking/service/#loadbalancer">LoadBalancer</a>タイプのService。</p>
 <p>LoadBalancerタイプのServiceを作ると、Kubernetesクラスタ上で動くコントローラーの働きでクラスタ外のロードバランサが設定される。
 さらに、Kubernetesのノード監視結果がロードバランサ設定に反映されるので、ノードの増減などもよしなに対応してくれる。
 LoadBalancer Serviceを作ると、対応するNodePortが自動で作られて、クラスタ外のロードバランサからの通信はそのNodePortを通してPodにルーティングされる。</p>
-<p><img src="/images/metallb/load_balancer.png" alt="load_balancer.png"></p>
+<p><img src="/images/metallb/load_balancer.png" alt="load_balancer.png" width="748" height="601" loading="lazy" decoding="async"></p>
 <br>
 <p>LoadBalancer Serviceが機能的には最高なんだけど、LoadBalancer Serviceを解釈してくれるコントローラーがKubernetesクラスタにデプロイされている必要があるのと、クラスタ外にロードバランサが要るのと、そのロードバランサがコントローラから設定可能なものでないといけないと、使用するハードルが高い。
 基本的にはEKSとかGKEとかのマネージドKubernetesで使われる想定になっている。</p>
@@ -439,7 +439,7 @@ LoadBalancer Serviceが使えるようになった。</p>
 </span></span></span></code></pre></div><p>これで全部デプロイ完了。</p>
 <br>
 <p>実際に、Kubernetesクラスタ外部(VMware Player VMのホスト)から<code>192.168.1.210:8080</code>にアクセスしたら、nginxにアクセスできて、デフォルトページが表示された。</p>
-<p><img src="/images/metallb/nginx.png" alt="nginx.png"></p>
+<p><img src="/images/metallb/nginx.png" alt="nginx.png" width="619" height="416" loading="lazy" decoding="async"></p>
 <h3 id="なぞのnodeport">なぞのNodePort</h3>
 <p>不思議なことに、どちらのノードでも、実際にNICに割り当てているIPアドレスのポート8080にアクセスしてもつながらなかった。
 確認すると確かにポートは開いてない。</p>

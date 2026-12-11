@@ -236,7 +236,7 @@ providerには、PodをAWS Fargateで実行するものとか、Azure Container 
 <p><a href="https://admiralty.io/">Admiralty</a>は、Kubernetesクラスタのノードとして別のKubernetesクラスタを接続する。
 前者はソースクラスタ、後者はターゲットクラスタ、ソースクラスタにAdmiraltyが作るノードは仮想ノードと呼ばれ、仮想ノードにスケジューリングされたPodがターゲットクラスタのいずれかのノードで実行される。</p>
 <p>Admiraltyの仕組みは以下のシーケンス図を見るとわかりやすい。</p>
-<p><img src="https://raw.githubusercontent.com/admiraltyio/admiralty/v0.14.1/docs/concepts/scheduling.svg" alt=""></p>
+<p><img src="https://raw.githubusercontent.com/admiraltyio/admiralty/v0.14.1/docs/concepts/scheduling.svg" alt="" loading="lazy" decoding="async"></p>
 <p>図で、白文字のアクタがPodとして起動されるAdmiraltyのデーモンで、青文字のアクタがKubernetesのリソース。
 Kubernetesリソースは色々あるように見えるけど、PodChaperonだけがカスタムリソースで、他は役割が違うだけの普通のPod。</p>
 <p>まず、DeploymentとかJobとかの登録とかを契機に、Podを登録するリクエストがソースクラスタのkube-apiserverに投げられたとする。
@@ -290,7 +290,7 @@ Pod Chaperon Controllerは、PodChaperonが削除されたら対応するCandida
 <p>二つのクラスタをAdmiraltyでつなげて、簡単なJobを実行してみる。</p>
 <h3 id="環境">環境</h3>
 <p>ためす環境は、<a href="https://www.kaitoy.xyz/2021/08/15/k3s-on-on-premises-k8s/">前々回</a>の記事で作った、Kubernetes 1.21.2とk3s 1.21.2による以下のようなもの。</p>
-<p><img src="/images/k3s-on-on-premises-k8s/k3s_cluster.png" alt="k3s_cluster.png"></p>
+<p><img src="/images/k3s-on-on-premises-k8s/k3s_cluster.png" alt="k3s_cluster.png" width="729" height="294" loading="lazy" decoding="async"></p>
 <p>k3sクラスタのマスタ(i.e. k3s server)がKubernetesクラスタのPodで動いていて、別マシンがk3sクラスタのノードになっている。</p>
 <p>Kubernetesクラスタをソースクラスタ、k3sクラスタをターゲットクラスタとする。</p>
 <h3 id="ソースクラスタへのadmiraltyインストール">ソースクラスタへのAdmiraltyインストール</h3>
@@ -334,7 +334,7 @@ candidate-schedulerが無駄に動いているのと、scheduler-restarterって
 <p>次にターゲットクラスタであるk3sクラスタにAdmiraltyを入れる。</p>
 <p>大抵はターゲットクラスタでもソースクラスタと全く同じことをすればいいんだけど、今回の環境ではk3sのマスタ(i.e. k3s server)がPodで動いていて、別マシンのノード上で動くPodへの疎通がないので、ちょっと工夫が必要。</p>
 <p>つまり、cert-managerとAdmiraltyをk3sクラスタに入れると、それらのWebhookサーバのPodがVM-2上で動くわけだけど、k3sクラスタのkube-apiserverはVM-1のPod内で動いていて、Webhookサーバに割り当てられたCluster IPと通信できないのでWebhookを実行できない、という問題を回避する必要がある。</p>
-<p><img src="/images/virtual-kubelet-admiralty/webhook.png" alt="webhook.png"></p>
+<p><img src="/images/virtual-kubelet-admiralty/webhook.png" alt="webhook.png" width="688" height="254" loading="lazy" decoding="async"></p>
 <p>ここでよく考えると、上記「Admiraltyの仕組み」で見たように、AdmiraltyのMutating Admission Webhookはソースクラスタでだけ使われるものなので、k3s側にはそもそも要らない。
 Admiraltyが動かすWebhookは他にも、カスタムリソースの<a href="https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#validatingadmissionwebhook">Validating AdmissionWebhook</a>と<a href="https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning/#webhook-conversion">CustomResource Conversion Webhook</a>があるんだけど、前者はカスタムリソースの登録・変更時にバリデーションするだけなので無くてもいいし、後者もカスタムリソースのAPIバージョンを複数サポートしたい場合に使うものなので要らない。</p>
 <p>cert-managerはAdmiraltyのWebhookの証明書を管理する用なので、Webhookが要らないならcert-manager自体要らない。</p>

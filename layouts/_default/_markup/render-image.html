@@ -1,0 +1,11 @@
+{{- /* 遅延読み込みと、レイアウトシフト防止のwidth/heightを付ける (サイズはstatic/内のラスタ画像のみ取得) */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $file := path.Join "static" $u.Path -}}
+{{- $cfg := false -}}
+{{- if and (not $u.IsAbs) (fileExists $file) (not (strings.HasSuffix (lower $file) ".svg")) -}}
+  {{- $cfg = images.Config $file -}}
+{{- end -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- with $cfg }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} loading="lazy" decoding="async">
+{{- /**/ -}}
