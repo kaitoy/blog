@@ -131,7 +131,7 @@ What I actually did is as follows.
         ```
 
         The above commands
-        1) add an interface `eth1` bridged to `eth0` to the Docker host machine,
+        1\) add an interface `eth1` bridged to `eth0` to the Docker host machine,
         2) move the `eth1` to the name space of `pcap4j-br`,
         3) start `eth1`,
         4) delete the default route in `pcap4j-br`,

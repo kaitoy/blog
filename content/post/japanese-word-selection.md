@@ -61,7 +61,7 @@ Atomは[MVVM](https://ja.wikipedia.org/wiki/Model_View_ViewModel)な感じの設
 1. パッケージテンプレート生成
 
     Atomを起動して、`Ctrl+Shift+P`でコマンドパレットを開いて、`generate package`と入力してEnter。
-    __Package Generator__が起動して、作成するパッケージの名前を聞かれるのでjapanese-word-selectionを入力。(因みに、パッケージ名に__atom-__というプレフィックスを付けているのをたまに見るが、これは推奨されていない。)
+    **Package Generator**が起動して、作成するパッケージの名前を聞かれるのでjapanese-word-selectionを入力。(因みに、パッケージ名に<strong>atom-</strong>というプレフィックスを付けているのをたまに見るが、これは推奨されていない。)
     するとパッケージのテンプレートが作成され、それを読み込んだAtomウィンドウが開く(下図)。
 
     ![project tree](/images/japanese-word-selection/project_tree.jpg)
@@ -79,11 +79,11 @@ Atomは[MVVM](https://ja.wikipedia.org/wiki/Model_View_ViewModel)な感じの設
 
     japanese-word-selectionはメニューもコマンドもペインも追加しないので、keymaps、lib/japanese-word-selection-view.coffee、menus、spec/japanese-word-selection-view-spec.coffee、stylesは消す。
 
-    以下、ここで生成したパッケージフォルダを__<パッケージルート>__と書く。
+    以下、ここで生成したパッケージフォルダを<strong><パッケージルート></strong>と書く。
 
 2. メインスクリプト編集 - 概要
 
-    __<パッケージルート>/lib/japanese-word-selection.coffee__を編集して機能を実装する。
+    **<パッケージルート>/lib/japanese-word-selection.coffee**を編集して機能を実装する。
     Package Generatorがサンプルコードを書いてくれているので、それを書き変えて行けばよい。
 
     機能は特定のAPIをもったオブジェクトに実装して、それを __module.exports__ に代入する。
@@ -217,7 +217,7 @@ Atomは[MVVM](https://ja.wikipedia.org/wiki/Model_View_ViewModel)な感じの設
     __version__ はパッケージリリース(パブリッシュ)時に自動でインクリメントされるので、0.0.0のままほっておく。
 
     __dependencies__ には依存するnpmパッケージを定義できるが、japanese-word-selectionは一人で動くので何も書かない。
-    因みに、dependenciesに何か追加したら、package.jsonがあるフォルダで`apm install`というコマンドを実行すると、そのフォルダの下に__node_modules__というフォルダができて、そこに依存がインストールされる。
+    因みに、dependenciesに何か追加したら、package.jsonがあるフォルダで`apm install`というコマンドを実行すると、そのフォルダの下に**node_modules**というフォルダができて、そこに依存がインストールされる。
 
     このpackage.jsonは[npmのpackage.json](https://docs.npmjs.com/files/package.json)を拡張したもので、npmのpackage.jsonのプロパティは全部使える。
 
@@ -230,7 +230,7 @@ Atomは[MVVM](https://ja.wikipedia.org/wiki/Model_View_ViewModel)な感じの設
 
 7. テスト
 
-    上記の通り、パッケージのテストはJasmineを使って書いて、__<パッケージルート>/spec/__に入れる。テストファイル名の拡張子を除いた部分は__-spec__というポストフィックスを付けなければいけない。
+    上記の通り、パッケージのテストはJasmineを使って書いて、<strong><パッケージルート>/spec/</strong>に入れる。テストファイル名の拡張子を除いた部分は<strong>-spec</strong>というポストフィックスを付けなければいけない。
 
     テストの書き方については、[Atomのマニュアル](https://atom.io/docs/latest/hacking-atom-writing-specs)とか、[Atomのテスト](https://github.com/atom/atom/tree/master/spec)とか、Jasmineのマニュアルとかを参照ということで、ここでは割愛する。テスト書くのは必須ではないし。
 

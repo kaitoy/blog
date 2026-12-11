@@ -24,7 +24,7 @@ highlightLanguages = []
 
 画像はパッケージの設定から指定できる。デフォルトではAtomのロゴ。
 
-最初は__pac-m●n__というパッケージ名にして、ゲーム界のミッキーことパ●クマンが動き回るパッケージにしようと思ってたけど、バンダイナムコからダメだと言われてしまった。
+最初は**pac-m●n**というパッケージ名にして、ゲーム界のミッキーことパ●クマンが動き回るパッケージにしようと思ってたけど、バンダイナムコからダメだと言われてしまった。
 この構想はいつか[カタログIPオープン化プロジェクト](https://open.channel.or.jp/user.php)を利用して実現しようと思う。
 
 # disturb-meの作り方
@@ -33,7 +33,7 @@ highlightLanguages = []
 1. メインスクリプト - コマンド
 
     今回はコマンドを追加するので[__CommandRegistry__](https://atom.io/docs/api/latest/CommandRegistry)を使う。
-    CommandRegistryのインスタンスには__atom.commands__でアクセスでき、その__add__メソッドでコマンドを追加できる。
+    CommandRegistryのインスタンスには**atom.commands**でアクセスでき、その**add**メソッドでコマンドを追加できる。
 
     addメソッドの引数は、第一引数から順に、
 
@@ -43,7 +43,7 @@ highlightLanguages = []
 
     <br>
 
-    disturb-meのコマンドはAtomウィンドウ内のどこでも有効にしたいので、第一引数にはAtomウィンドウを表すカスタムタグである__atom-workspace__を指定する。
+    disturb-meのコマンドはAtomウィンドウ内のどこでも有効にしたいので、第一引数にはAtomウィンドウを表すカスタムタグである**atom-workspace**を指定する。
     コードは以下の感じ。
 
     ```coffeescript
@@ -57,7 +57,7 @@ highlightLanguages = []
 
     <br>
 
-    __toggle__の中では画像を挿入したり削除したりするわけだけど、この処理は、その画像を表す別のクラスにまかせることにする。
+    **toggle**の中では画像を挿入したり削除したりするわけだけど、この処理は、その画像を表す別のクラスにまかせることにする。
     のでtoggleは以下のように書く。
 
     ```coffeescript
@@ -73,9 +73,9 @@ highlightLanguages = []
           @disturber.start()
     ```
 
-    __Disturber__が画像を表すクラス。別のファイル(__lib/disturber.coffee__)の中で定義して、スクリプトの先頭辺りで`Disturber = require './disturber'`のようにインポートする。
+    **Disturber**が画像を表すクラス。別のファイル(__lib/disturber.coffee__)の中で定義して、スクリプトの先頭辺りで`Disturber = require './disturber'`のようにインポートする。
 
-    __document.body.appendChild__しているところは、何かAtomのAPI([__ViewRegistry__](https://atom.io/docs/api/latest/ViewRegistry)とか)を使うべきなのかも。
+    **document.body.appendChild**しているところは、何かAtomのAPI([__ViewRegistry__](https://atom.io/docs/api/latest/ViewRegistry)とか)を使うべきなのかも。
 
 2. Disturber
 
@@ -136,11 +136,11 @@ highlightLanguages = []
 
     <br>
 
-    各設定の定義に最低限必要な属性は__type__と__default__。オプショナルなものに__title__、__description__などがある。
-    typeには、__string__、__integer__、__number__、__boolean__、__array__、__object__、__color__を指定できる。
+    各設定の定義に最低限必要な属性は**type**と**default**。オプショナルなものに**title**、**description**などがある。
+    typeには、__string__、__integer__、__number__、__boolean__、__array__、__object__、**color**を指定できる。
     詳しくは[__Config__](https://atom.io/docs/api/latest/Config)クラスの説明に載ってる。
 
-    Configクラスのインスタンスには__atom.config__でアクセスでき、上で定義した設定を以下のように操作できる。
+    Configクラスのインスタンスには**atom.config**でアクセスでき、上で定義した設定を以下のように操作できる。
 
     ```coffeescript
     imagePath = atom.config.get('disturb-me.bornImage')
@@ -151,7 +151,7 @@ highlightLanguages = []
 
     メインスクリプト内でコマンドパレットに表示するコマンドを定義したが、これにキーボードショートカット(キーバインディング)を設定する。
 
-    キーバインディングは__keymaps__フォルダの中の__cson__ファイルで以下のように定義する。
+    キーバインディングは**keymaps**フォルダの中の**cson**ファイルで以下のように定義する。
 
     ```cson
     'atom-workspace':
@@ -160,13 +160,13 @@ highlightLanguages = []
 
     これ見ればだいたい書き方はわかるはず。(詳細は[Atom Flight Manual](https://atom.io/docs/latest/behind-atom-keymaps-in-depth)に。)
 
-    特殊キーは__cmd__、__ctrl__、__alt__、__shift__、__enter__、__escape__、__backspace__、__delete__、__tab__、__home__、__end__、__pageup__、__pagedown__、__left__、__right__、__up__、__down__が使える。
+    特殊キーは**cmd**、__ctrl__、__alt__、__shift__、__enter__、__escape__、__backspace__、__delete__、__tab__、__home__、__end__、__pageup__、__pagedown__、__left__、__right__、__up__、**down**が使える。
 
     同時に押すキーはハイフンでつなぎ、連続して押すキーはスペースで区切るので、上記`ctrl-alt-d ctrl-alt-m`は、`Ctrl+Alt`を押しながら`d`と`m`を連続して押す、という意味。
 
 5. package.json
 
-    [前回](https://www.kaitoy.xyz/2015/08/21/japanese-word-selection/#5-package-json%E7%B7%A8%E9%9B%86)と同様の編集に加えて、今回は二つのnpmパッケージに依存するので、__dependencies__を以下のように書く。
+    [前回](https://www.kaitoy.xyz/2015/08/21/japanese-word-selection/#5-package-json%E7%B7%A8%E9%9B%86)と同様の編集に加えて、今回は二つのnpmパッケージに依存するので、**dependencies**を以下のように書く。
 
     ```json
       "dependencies": {
@@ -175,9 +175,9 @@ highlightLanguages = []
       }
     ```
 
-    これを書いて、プロジェクトルートフォルダで`apm install`すると、ルート直下の__node_modules__フォルダに依存モジュールがインストールされる。
+    これを書いて、プロジェクトルートフォルダで`apm install`すると、ルート直下の**node_modules**フォルダに依存モジュールがインストールされる。
 
-    node_modulesは__Package Generator__が生成する__.gitignore__に入っているので、リポジトリには入らない。
+    node_modulesは**Package Generator**が生成する<strong>.gitignore</strong>に入っているので、リポジトリには入らない。
 
 6. リリースなど
 

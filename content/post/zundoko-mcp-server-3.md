@@ -26,7 +26,7 @@ MCPの(ほぼ)全機能を実装したズンドコMCPサーバーをFastMCP 2.0�
 {{< google-adsense >}}
 
 # ズンドコMCPサーバー・クライアント
-MCPのいろいろな機能を試すため、ズンドコMCPサーバーとズンドコクライアントを[FastMCP 2.0]((https://gofastmcp.com/))で開発した。
+MCPのいろいろな機能を試すため、ズンドコMCPサーバーとズンドコクライアントを[FastMCP 2.0](https://gofastmcp.com/)で開発した。
 
 前回までの記事では以下の機能の実装について書いた。
 

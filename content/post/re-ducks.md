@@ -36,7 +36,7 @@ Container Componentが`useSelector()`でState(の一部)を取得して整形し
 Presentational Componentはユーザの操作に応じてそのイベントハンドラを呼んで、Actionをdispatchする。
 というのがReactのViewとReduxのStateをつなぐ基本形。
 
-`dispatch()`の呼び出しから、Reducerの実行、コールバックの呼び出し、Stateオブジェクトの取得までは__同期的逐次的に実行__され、React-ReduxはStateオブジェクトの変更を検知すると、Container Componentの再renderが必要であることをReactに伝える。
+`dispatch()`の呼び出しから、Reducerの実行、コールバックの呼び出し、Stateオブジェクトの取得までは**同期的逐次的に実行**され、React-ReduxはStateオブジェクトの変更を検知すると、Container Componentの再renderが必要であることをReactに伝える。
 
 <br>
 
@@ -47,7 +47,7 @@ Redux Sagaを使う場合、Sagaと呼ばれるジェネレータ関数を定義
 
 ![saga](/images/re-ducks/saga.png)
 
-Sagaは、特定のActionについてStoreへのdispatchをwatchし、そのActionをReducerの実行やコールバックの呼び出しの__後に__取得できる。
+Sagaは、特定のActionについてStoreへのdispatchをwatchし、そのActionをReducerの実行やコールバックの呼び出しの**後に**取得できる。
 
 関連する過去の記事:
 
@@ -87,16 +87,16 @@ Sagaは、特定のActionについてStoreへのdispatchをwatchし、そのActi
 * src/
     - state/
         - ducks/
-              - user/
-                  - actions.ts
-                  - reducers.ts
-                  - sagas.ts
-                  - …
-              - article/
-                  - actions.ts
-                  - reducers.ts
-                  - sagas.ts
-                  - …
+          - user/
+              - actions.ts
+              - reducers.ts
+              - sagas.ts
+              - …
+          - article/
+              - actions.ts
+              - reducers.ts
+              - sagas.ts
+              - …
 
 re-ducksのduckというのはアヒルで、ドメインモデルのメタファになっているのだと思う。(ref. [duck typing](https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%83%E3%82%AF%E3%83%BB%E3%82%BF%E3%82%A4%E3%83%94%E3%83%B3%E3%82%B0))
 もちろんReduxとかけてもいる。

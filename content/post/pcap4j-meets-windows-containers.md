@@ -163,21 +163,21 @@ Nmapはサイレントインストールできて、インストール処理中�
 
 * `WORKDIR` や `ENV` で環境変数が展開されない。
 
-      ```cmd
-      ENV hoge %tmp%
-      RUN echo %hoge%
-      ```
+  ```cmd
+  ENV hoge %tmp%
+  RUN echo %hoge%
+  ```
 
-      とすると `%tmp%` と表示される。
+  とすると `%tmp%` と表示される。
 
 * `WORKDIR` や `ENV` や `COPY` でパスの区切りは `\` 一つだと消えちゃうので `\\` か `/` を使わないといけない。
 
 * `WORKDIR` や `COPY` のコンテナ内のパスに絶対パスを指定したい場合、`C:\hoge`、`C:/hoge`、`C:\\hoge`、いずれもダメ。
   以下の様なエラーが出る。
 
-      ```plaintext
-      GetFileAttributesEx \\?\Volume{67df3c84-a0ef-11e5-9a63-000c2976fbc3}\C:: The filename, directory name, or volume label syntax is incorrect.
-      ```
+  ```plaintext
+  GetFileAttributesEx \\?\Volume{67df3c84-a0ef-11e5-9a63-000c2976fbc3}\C:: The filename, directory name, or volume label syntax is incorrect.
+  ```
   UNIX式に `/hoge` とするといける。C以外のドライブを指定したいときはどうするんだろう。
 
 * コンテナ内で `C:\` 直下に `.` で始まる名前のフォルダ作ると次のステップで消えてる。

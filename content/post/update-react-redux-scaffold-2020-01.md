@@ -383,7 +383,7 @@ import 'jest-styled-components';
 [TypeScript](https://www.typescriptlang.org/)はv3.1.6からv3.7.5へマイナーバージョンアップ。
 破壊的変更はなし。
 
-webpackでTypeScriptをロードするために使っていた[awesome-typescript-loader](https://github.com/s-panferov/awesome-typescript-loader)の[開発が止まって](https://qiita.com/__sakito__/items/56510d2ab15f87311b36)、[TypeScriptのマニュアル]((https://www.typescriptlang.org/docs/handbook/react-&-webpack.html))で紹介されているローダもawesome-typescript-loaderから[ts-loader](https://www.npmjs.com/package/ts-loader)に変わったので、ts-loaderに乗り換えた。
+webpackでTypeScriptをロードするために使っていた[awesome-typescript-loader](https://github.com/s-panferov/awesome-typescript-loader)の[開発が止まって](https://qiita.com/__sakito__/items/56510d2ab15f87311b36)、[TypeScriptのマニュアル](https://www.typescriptlang.org/docs/handbook/react-&-webpack.html)で紹介されているローダもawesome-typescript-loaderから[ts-loader](https://www.npmjs.com/package/ts-loader)に変わったので、ts-loaderに乗り換えた。
 
 ```cmd
 npm uninstall -D awesome-typescript-loader

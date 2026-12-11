@@ -28,12 +28,12 @@ Hugoについては別のエントリで書くとして、GitHub Pagesは、GitH
 以下、このブログ立ち上げに向けてやった作業について書く。
 
 # GitHub Pages味見
-GitHub Pagesを利用するには、__GitHubユーザ名.github.io__ という名前のリポジトリを作るか、任意のリポジトリに__gh-pages__という名前のブランチを作って、そこにサイトのソースを置けばいい。そのサイトには、前者の場合は`http://GitHubユーザ名.github.io`で、後者の場合は`http://GitHubユーザ名.github.io/リポジトリ名`でアクセスできる。
+GitHub Pagesを利用するには、__GitHubユーザ名.github.io__ という名前のリポジトリを作るか、任意のリポジトリに**gh-pages**という名前のブランチを作って、そこにサイトのソースを置けばいい。そのサイトには、前者の場合は`http://GitHubユーザ名.github.io`で、後者の場合は`http://GitHubユーザ名.github.io/リポジトリ名`でアクセスできる。
 (2016/8/18追記: [今はgh-pagesブランチは不要。](https://www.kaitoy.xyz/2016/08/18/simpler-github-pages-publishing/))
 
 とりあえず前者をやってみる。
 
-1. __kaitoy.github.io__という名前の[リポジトリ](https://github.com/kaitoy/kaitoy.github.io)を作って、そのルートに「Hello World」とだけ書いた__index.html__を置く。
+1. **kaitoy.github.io**という名前の[リポジトリ](https://github.com/kaitoy/kaitoy.github.io)を作って、そのルートに「Hello World」とだけ書いた**index.html**を置く。
 2. ブラウザで`http://kaitoy.github.io`にアクセスすると、「Hello World」と表示された。
 
 これだけ。
@@ -56,13 +56,13 @@ GitHub PagesでJekyll使う場合は、GitHub Pagesと同じJekyll環境を手�
 
 1. Rubyインストール
 
-    Jekyllは__Ruby__で書かれてるので、まずはRubyをインストールする。
+    Jekyllは**Ruby**で書かれてるので、まずはRubyをインストールする。
     Windowsなので[__RubyInstaller__](http://rubyinstaller.org/) (ver. 2.2.2)をダウンロードしてインストール。
     [__Bundler__](http://bundler.io/) (RubyのパッケージであるGemの依存をアプリケーションごとに管理するツール) もあるといいらしいので、`gem install bundler`を実行してインストール。
 
 2. Jekyllインストール
 
-    さっき作ったリポジトリ__kaitoy.github.io__(の手元のクローン)のルートに、Bundlerの定義ファイルを__Gemfile__という名前で作り、以下の内容を書く。
+    さっき作ったリポジトリ**kaitoy.github.io**(の手元のクローン)のルートに、Bundlerの定義ファイルを**Gemfile**という名前で作り、以下の内容を書く。
 
     ```cmd
     source 'https://rubygems.org'
@@ -105,7 +105,7 @@ GitHub PagesでJekyll使う場合は、GitHub Pagesと同じJekyll環境を手�
 
 4. Run Jekyll on Windowsを試す
 
-    Run Jekyll on Windowsによると、Jekyllはデフォルトでsyntax highlighterの __pygments.rb__なるものに依存していて、pygments.rbをWindowsで使うには __Python__ とそのモジュールである __Pygments__ などをインストールする必要があるのこと。
+    Run Jekyll on Windowsによると、Jekyllはデフォルトでsyntax highlighterの **pygments.rb**なるものに依存していて、pygments.rbをWindowsで使うには __Python__ とそのモジュールである __Pygments__ などをインストールする必要があるのこと。
 
     とりあえずPythonを[ここ](https://www.python.org/downloads/windows/)からダウンロードしてインストール。バージョンは、3系はPygmentsがサポートしていないようなので2.7.10。
     __pip__ なるPythonパッケージ管理ツールが要るとRun Jekyll on Windowsに書いてあるが、2.7.10にはデフォルトで入っていた。

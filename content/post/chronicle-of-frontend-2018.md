@@ -141,7 +141,7 @@ Strutsに続いて[Spring MVC](https://docs.spring.io/spring/docs/current/spring
 
 # Ajax
 
-Strutsが全盛期の__2005年__ころ、JavaScriptで非同期にサーバからデータを取得し、それをもとにクライアントサイドでHTMLを動的に編集するような技術に、[Ajax](https://ja.wikipedia.org/wiki/Ajax)という名前が付いた。
+Strutsが全盛期の**2005年**ころ、JavaScriptで非同期にサーバからデータを取得し、それをもとにクライアントサイドでHTMLを動的に編集するような技術に、[Ajax](https://ja.wikipedia.org/wiki/Ajax)という名前が付いた。
 
 Ajaxは「Asynchronous JavaScript + XML」の略で、[XMLHttpRequest](https://developer.mozilla.org/ja/docs/Web/API/XMLHttpRequest) (略してXHR)というJavaScriptのAPIで
 、サーバにHTTPリクエストを送り、そのレスポンスを非同期に処理する技術。
@@ -171,11 +171,11 @@ Ajaxは、GoogleがGoogle Mapsで活用して一気に注目を集めた。
 
 Ajaxの普及を後押ししたのが、[Prototype](http://prototypejs.org/)と[jQuery](https://jquery.com/)というJavaScriptライブラリの登場だった。
 
-PrototypeはRubyにインスパイアされて開発され、Ruby on Railsに採用されたことで__2005年__ころから普及したライブラリで、JavaScriptの標準グローバルオブジェクトであるArrayとかElementに便利メソッドを生やしたり、独自のグローバルユーティリティオブジェクトを追加したりして、Ajax処理をしやすくしたり、JavaScriptの機能を拡張してくれたりする。
+PrototypeはRubyにインスパイアされて開発され、Ruby on Railsに採用されたことで**2005年**ころから普及したライブラリで、JavaScriptの標準グローバルオブジェクトであるArrayとかElementに便利メソッドを生やしたり、独自のグローバルユーティリティオブジェクトを追加したりして、Ajax処理をしやすくしたり、JavaScriptの機能を拡張してくれたりする。
 
 特に、当時のプロトタイプベースで使いにくかったJavaScriptのオブジェクト指向を扱いやすくしてくれる[Class](http://prototypejs.org/learn/class-inheritance)や、配列の処理に便利なeachとかmapとかincludeとかのメソッドを追加する[Enumerable](http://api.prototypejs.org/language/Enumerable/)なんかが熱かったように思う。
 
-一方jQueryは、ファーストバージョンが__2006年8月__にリリースされ、ブラウザ間の非互換性をほとんど気にすることなく、簡潔なコードでDOM操作やAjax通信ができるAPIを提供した。
+一方jQueryは、ファーストバージョンが**2006年8月**にリリースされ、ブラウザ間の非互換性をほとんど気にすることなく、簡潔なコードでDOM操作やAjax通信ができるAPIを提供した。
 Prototypeと比べて、標準オブジェクトやグローバル名前空間を汚さない点がよかったのか、__2007年__ ころにはPrototypeを抜いて猛烈に普及した。
 
 この頃からWebアプリケーションは、UIはクライアントサイドのJavaScriptでインタラクティブな感じに書いて、サーバサイドはXMLHttpRequestに対してJSONデータを返すAPIサーバとして働く、という感じのものが増えていったように思う。
@@ -183,25 +183,25 @@ Prototypeと比べて、標準オブジェクトやグローバル名前空間�
 
 <br>
 
-因みに、PrototypeやjQueryと同様というかもう少し高機能な[Dojo Toolkit](https://dojotoolkit.org/)というライブラリが__2004年__ころからあったんだけど、あまり流行らなかった。
+因みに、PrototypeやjQueryと同様というかもう少し高機能な[Dojo Toolkit](https://dojotoolkit.org/)というライブラリが**2004年**ころからあったんだけど、あまり流行らなかった。
 カスタムビルドという、モジュールを結合してminifyする[webpack](https://webpack.js.org/)みたいな機能を、[Node.js](https://nodejs.org/ja/)もない時代に実現していた先進的なライブラリだったんだけど、時代がついてこれなかったのかもしれない。
 
 # RIA (Flashとか)
 
 WebアプリケーションにはAjaxと別の世界線もあった。
 
-そこでは__1997年__ころに[RIA (Rich Internet Application)](https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%83%E3%83%81%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3)という言葉が生まれた。
+そこでは**1997年**ころに[RIA (Rich Internet Application)](https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%83%E3%83%81%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3)という言葉が生まれた。
 これは、クライアントサイドの技術を駆使した、表現力やユーザビリティが高いWebアプリケーションのこと。
 
 (実際にはAjaxなアプリもこのくくりに入るが、ここでは非Web標準なクライアントサイド技術を使ったものの話を書く。)
 
-RIA技術の代表格である[Flash](https://ja.wikipedia.org/wiki/Adobe_Flash)は__1996年__に生まれた。
-このころはShockwave FlashとかMacromedia Flashとか呼ばれたが、開発元が__2005年__にAdobeに買収されてAdobe Flashになり、そのあたりから__2010年代前半__辺りまで最先端のWeb UI技術として甚だしく流行った。
+RIA技術の代表格である[Flash](https://ja.wikipedia.org/wiki/Adobe_Flash)は**1996年**に生まれた。
+このころはShockwave FlashとかMacromedia Flashとか呼ばれたが、開発元が**2005年**にAdobeに買収されてAdobe Flashになり、そのあたりから**2010年代前半**辺りまで最先端のWeb UI技術として甚だしく流行った。
 
 Flashは、[Flex](https://www.adobe.com/jp/products/flex.html)というフレームワーク(ツール?)のもと、[ActionScript](https://ja.wikipedia.org/wiki/ActionScript)というJavaScriptっぽいプログラミング言語と、[MXML](https://ja.wikipedia.org/wiki/MXML)というXMLなUI記述言語を駆使してWeb UIを開発できる技術。
 WebブラウザにAdobe Flash PlayerとかAdobe AIRのプラグインを入れると表示できる。
 
-Flashの人気に触発されたのか、Microsoftが__2007年__に[Silverlight](https://www.microsoft.com/silverlight/)というのをリリースした。
+Flashの人気に触発されたのか、Microsoftが**2007年**に[Silverlight](https://www.microsoft.com/silverlight/)というのをリリースした。
 これは、[.NET Framework](https://ja.wikipedia.org/wiki/.NET_Framework)な言語([C#](https://docs.microsoft.com/ja-jp/dotnet/csharp/)とか[JScript](https://msdn.microsoft.com/ja-jp/library/cc427807.aspx)とか)と、[XAML](https://docs.microsoft.com/ja-jp/dotnet/framework/wpf/advanced/xaml-overview-wpf)というHTMLっぽいUI記述言語を駆使してWeb UIを開発できる技術。
 WebブラウザにMicrosoft Silverlightプラグインを入れると表示できる。
 
@@ -224,7 +224,7 @@ WebブラウザにJavaプラグインを入れると表示できる。
 
 このような問題のためか、Web標準周辺技術の発展に伴い、一時期は隆盛を誇ったFlashなども次第に廃れていった。
 
-Flashは__2020年__に、Silverlightは__2021年__にサポート終了になり、Java Appletは__2018年9月__に出るJava 11で廃止されることが決まっている。
+Flashは**2020年**に、Silverlightは**2021年**にサポート終了になり、Java Appletは**2018年9月**に出るJava 11で廃止されることが決まっている。
 
 # HTML 5とCSS 3とECMAScript 5
 
@@ -233,7 +233,7 @@ __2000年代中盤__ から非Web標準なRIAが流行ったのは、そもそ�
 RIAの流行を受け、Web標準業界に危機感が募ったのか、__2000年代後半__ くらいからWeb標準技術にWeb UIを意識したバージョンアップの動きが始まった。
 
 * [HTML 5](https://www.w3schools.com/html/html5_intro.asp)の勧告 (__2014年__)
-    * それまでの標準であるHTML 4.01の勧告が__1999年__だったので、__15年__ ぶり。
+    * それまでの標準であるHTML 4.01の勧告が**1999年**だったので、__15年__ ぶり。
     * 文書構造を表すタグの追加: `<header>`とか`<footer>`とか。
     * 図を表現するためのタグの追加: `<svg>`と`<canvas>`。
     * inputタイプの追加: `date`、`range`、`email`とか。
@@ -244,7 +244,7 @@ RIAの流行を受け、Web標準業界に危機感が募ったのか、__2000�
     * `data-*`属性のサポート。
 
 * [CSS 3](https://developer.mozilla.org/ja/docs/Web/CSS/CSS3)の勧告 (__2011年__)
-    * それまでの標準であるCSS 2の勧告が__1998年__だったので、__13年__ ぶり。
+    * それまでの標準であるCSS 2の勧告が**1998年**だったので、__13年__ ぶり。
     * 角丸、シャドウ、グラデーションのサポート。
     * セレクタの機能追加: 属性値の部分マッチ、nth-childなど。
     * メディアクエリ。
@@ -253,7 +253,7 @@ RIAの流行を受け、Web標準業界に危機感が募ったのか、__2000�
     * トランジション、トランスフォーム、アニメーション。
 
 * [ECMAScript 5](https://www.w3schools.com/js/js_es5.asp)の発行 (__2009年__)
-    * それまでの標準であるECMAScript 3の勧告が__1999年__だったので、__10年__ ぶり。
+    * それまでの標準であるECMAScript 3の勧告が**1999年**だったので、__10年__ ぶり。
     * strictモード。
     * Arrayのメソッド追加: forEach、map、filterなど。
     * Objectのメソッド追加: keys、freezeなど。
@@ -331,7 +331,7 @@ ModelとViewとの間でのデータの同期の仕方には以下のように2�
 ## CommonJS
 
 クライアントサイドでJavaScriptが盛り上がっているのを見て、もっとJavaScriptいろんなところで活用できるんじゃね?
-となって、ブラウザの外でも普通のプログラミング言語としてJavaScriptを使うためには、どんな機能を追加すべきか、みたいな議論をするプロジェクトが__2009年__に立ち上がった。
+となって、ブラウザの外でも普通のプログラミング言語としてJavaScriptを使うためには、どんな機能を追加すべきか、みたいな議論をするプロジェクトが**2009年**に立ち上がった。
 [CommonJS](http://www.commonjs.org/)である。
 
 CommonJSの最大の功績は多分、モジュールシステムを言語仕様でちゃんとサポートしよう、と言ったこと。
@@ -342,7 +342,7 @@ JavaScriptにはもともとそういうのが無くて、単にファイルを�
 
 ## Node.js
 
-CommonJSの流れを汲んで、サーバサイドのJavaScriptランタイムとして[Node.js](https://nodejs.org/en/)が__2009年__にリリースされた。
+CommonJSの流れを汲んで、サーバサイドのJavaScriptランタイムとして[Node.js](https://nodejs.org/en/)が**2009年**にリリースされた。
 これにより、ブラウザ外でJavaScriptを実行できるようになり、以降のJavaScript開発体験の劇的な改善につながった。
 
 ## パッケージマネージャ
@@ -350,7 +350,7 @@ CommonJSの流れを汲んで、サーバサイドのJavaScriptランタイム�
 __2010年__ には、Node.jsにパッケージマネージャとして[npm](https://www.npmjs.com/)が同梱されるようになった。
 これにより、モジュールを公開してシェアして再利用する文化が定着し、JavaScriptプログラムの開発効率や品質がかなり向上したはず。
 
-パッケージマネージャとしてはもうひとつ、[Bower](https://bower.io/)というのが__2012年__に出た。
+パッケージマネージャとしてはもうひとつ、[Bower](https://bower.io/)というのが**2012年**に出た。
 npmはサーバサイドのパッケージ、Bowerはクライアントサイドのパッケージ、みたいな住みわけが当初はあったが、最近は全部npmになってBower使ってるプロジェクトは見なくなった。
 
 __2016年10月__ には、Facebookが[Yarn](https://yarnpkg.com/lang/ja/)というnpmを代替するツールを[発表](https://code.fb.com/web/yarn-a-new-package-manager-for-javascript/)。
@@ -451,9 +451,9 @@ ECMAScriptの新機能は、正式に発行される前から仕様が公開さ�
 といった状況のなか、__2014年10月__ に[6to5](https://www.npmjs.com/package/6to5)というツールがnpmで公開された。
 ECMAScript 6で書かれたコードをECMAScript 5なコードに変換してくれる、トランスパイラというツールだった。
 
-(実はトランスパイラとしては__2013年3月__に公開されたGoogle製の[Traceur](https://github.com/google/traceur-compiler)とか、__2014年4月__ に公開されたEmber.jsチーム製の[esnext](https://esnext.github.io/esnext/)のほうが先駆けだったんだけど、6to5の開発スピードがとんでもなく早く、__2015年1Q__ には機能面で両者を抜いてしまったらしい。)
+(実はトランスパイラとしては**2013年3月**に公開されたGoogle製の[Traceur](https://github.com/google/traceur-compiler)とか、__2014年4月__ に公開されたEmber.jsチーム製の[esnext](https://esnext.github.io/esnext/)のほうが先駆けだったんだけど、6to5の開発スピードがとんでもなく早く、__2015年1Q__ には機能面で両者を抜いてしまったらしい。)
 
-6to5は__2015年2月__に名前を[Babel](https://babeljs.io/)に[変えて](https://babeljs.io/blog/2015/02/15/not-born-to-die)、単に6to5という名前が示す機能だけでなく、JavaScript周りの様々なツールを開発・統合するためのプラットフォームとなった。
+6to5は**2015年2月**に名前を[Babel](https://babeljs.io/)に[変えて](https://babeljs.io/blog/2015/02/15/not-born-to-die)、単に6to5という名前が示す機能だけでなく、JavaScript周りの様々なツールを開発・統合するためのプラットフォームとなった。
 
 __2018年現在__、Babel無しでフロントエンド開発をすることはほぼ無さそうな感じになってる。
 
@@ -466,7 +466,7 @@ __2018年現在__、Babel無しでフロントエンド開発をすることは�
 まず、__2012年1月__ に[Grunt](https://gruntjs.com/)がリリースされて人気を博した。
 が、当時のGruntの設定ファイルがJSONで[書きにくい](http://monmon.hatenablog.com/entry/2013/12/20/151321)とか、処理がシーケンシャルで遅いとかいう不満が潜在的に溜まっていった。
 
-で、それらの問題を払拭する[gulp](https://gulpjs.com/)が__2013年7月__に出て、Gruntを食った。
+で、それらの問題を払拭する[gulp](https://gulpjs.com/)が**2013年7月**に出て、Gruntを食った。
 
 けど結局、Gruntもgulpも、タスクの処理をどこかの馬の骨が作ったプラグインに頼っていて不安定で、またビルドツールというレイヤが増えたせいでビルドエラーのデバッグがし辛くなるという[根本的な問題が顕在化](https://qiita.com/chuck0523/items/dafdbd19c12efd40e2de)し、[npm-scripts](https://docs.npmjs.com/misc/scripts)でいいじゃん、ってなった。
 
@@ -528,7 +528,7 @@ Virtual DOMは、その名の通りDOMの仮想化であり、JavaScriptからRe
 あとはReactが、現在の実DOMとの差分を計算し、差分だけを性能よく更新してくれる。
 これによって開発者は、DOMの状態やイベントの種類をみてアドホックに実DOMやModelの更新処理を書くという苦行から解放され、宣言的に[富豪的に](http://blog.neleid.com/2016/04/05/%E5%AF%8C%E8%B1%AA%E7%9A%84%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%81%AF%E6%AD%BB%E8%AA%9E%E3%81%8B/)フロントエンドプログラミングができるようになった。
 
-さらに__2014年5月__、Reactにベストマッチするアプリケーションアーキテクチャとして[Flux](https://facebook.github.io/flux/)が発表された。
+さらに**2014年5月**、Reactにベストマッチするアプリケーションアーキテクチャとして[Flux](https://facebook.github.io/flux/)が発表された。
 これは単方向のデータフローが特徴のアーキテクチャで、斬新でかっこよくて未来だった。
 
 ![Flux](https://facebook.github.io/flux/img/overview/flux-simple-f8-diagram-explained-1300w.png "Flux")

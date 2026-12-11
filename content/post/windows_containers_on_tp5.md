@@ -222,7 +222,7 @@ Dockerfileに書いた処理内容は[TP4のとき](https://www.kaitoy.xyz/2016/
 > WORKDIR や ENV や COPY でパスの区切りは \ 一つだと消えちゃうので \\ か / を使わないといけない。
 > <div style="font-size: 0.5em; text-align: right;"><cite>引用元: <a href="https://www.kaitoy.xyz/2016/01/22/pcap4j-meets-windows-containers/#pcap4j-on-windows-container">TP4のときのエントリ</a></cite></div>
 
-[このページ](https://msdn.microsoft.com/en-us/virtualization/windowscontainers/docker/manage_windows_dockerfile)の各コマンドの__Windows Considerations__に、`WORKDIR`のパスの区切りのバックスラッシュはエスケープしないといけないとか、`ADD`のパスの区切りはスラッシュじゃないといけないとか書いてある。
+[このページ](https://msdn.microsoft.com/en-us/virtualization/windowscontainers/docker/manage_windows_dockerfile)の各コマンドの**Windows Considerations**に、`WORKDIR`のパスの区切りのバックスラッシュはエスケープしないといけないとか、`ADD`のパスの区切りはスラッシュじゃないといけないとか書いてある。
 TP4のときはなかったような。
 
 <br>

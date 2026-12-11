@@ -3,7 +3,7 @@
 <meta name="google-site-verification" content="9qs7VjxtSrYMqw5OElxCdKv_gnssSRi6acB2iYlZnGA" />
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
-<meta name="twitter:card" content="summary"></meta>
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{{ .Permalink }}">
 
 {{ if eq .RelPermalink "/" }}
@@ -47,8 +47,13 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="{{ .Title }} | {{ .Site.Title }}">
   <title>{{ .Title }} | {{ .Site.Title }}</title>
-  <meta property="og:description" content="{{ .Summary }}">
-  <meta name="description" content="{{ .Summary }}">
-  <meta property="og:image" content="{{ .Site.BaseURL }}/images/{{ .Params.cover }}">
+  {{ $desc := .Description | default (.Summary | plainify | htmlUnescape) }}
+  <meta property="og:description" content="{{ $desc }}">
+  <meta name="description" content="{{ $desc }}">
+  {{/* SNSはSVGのOGP画像を表示できないので、同名のPNGを使う */}}
+  {{ $img := replaceRE `\.svg$` ".png" (.Params.cover | default "title.png") }}
+  <meta property="og:image" content="{{ printf "images/%s" $img | absURL }}">
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+  <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
 
 {{ end }}

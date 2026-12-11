@@ -38,7 +38,7 @@ Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --tls-min-version has been deprec
 Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --allow-privileged has been deprecated, will be removed in a future version
 ```
 
-kubeletのいくつかのオプションは、https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ を参照してKubelet Configファイルのほうに書けとある。
+kubeletのいくつかのオプションは、<https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/> を参照してKubelet Configファイルのほうに書けとある。
 
 参照先のマニュアルには現時点でほぼ何も書いてないし、ググっても情報が無いので、[ソース](https://github.com/kubernetes/kubernetes/blob/release-1.10/pkg/kubelet/apis/kubeletconfig/v1beta1/types.go)を見てそれっぽく書いてみた。
 

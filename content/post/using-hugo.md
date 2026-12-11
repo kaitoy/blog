@@ -31,11 +31,11 @@ Hugoは、国内では2014年末くらいから盛り上がってきているブ
 # Hugoのインストール
 [インストールガイド](http://gohugo.io/overview/installing/)に従ってHugoをインストールする。
 
-[HugoのGitHub Releases](https://github.com/spf13/hugo/releases)からWindows用バイナリをダウンロード。このときはバージョン0.14が最新だったので、__hugo_0.14_windows_amd64.zip__をダウンロードした。
+[HugoのGitHub Releases](https://github.com/spf13/hugo/releases)からWindows用バイナリをダウンロード。このときはバージョン0.14が最新だったので、**hugo_0.14_windows_amd64.zip**をダウンロードした。
 
-このzipの中身は__hugo_0.14_windows_amd64.exe__というバイナリ一つとLICENSE.mdとREADME.mdだけ。
+このzipの中身は**hugo_0.14_windows_amd64.exe**というバイナリ一つとLICENSE.mdとREADME.mdだけ。
 このhugo_0.14_windows_amd64.exeがHugoのすべてなので、これを適当な場所において実行できるようにしとけばよい。
-今回は、__hugo.bat__というファイルに以下の内容を書き、PATHの通ったフォルダにいれた。
+今回は、**hugo.bat**というファイルに以下の内容を書き、PATHの通ったフォルダにいれた。
 
 ```dos
 @echo off
@@ -68,7 +68,7 @@ C:\Users\Kaito\Desktop\tool\hugo_0.14_windows_amd64\hugo_0.14_windows_amd64.exe 
 # Hugo味見
 [Hugoコマンドリファレンス](https://gohugo.io/commands/)を見つつ、Hugoの味見をする。
 
-サイトのひな形を作るコマンドは`hugo new site [path]`。`hugo new site blog`を実行して、__blog__という名のフォルダにサイトの初期ソースを生成。blogの部分はファイルもフォルダも存在しないパスを指定する。
+サイトのひな形を作るコマンドは`hugo new site [path]`。`hugo new site blog`を実行して、**blog**という名のフォルダにサイトの初期ソースを生成。blogの部分はファイルもフォルダも存在しないパスを指定する。
 
 この時点で、blogフォルダ内には以下のものが入っている。
 
@@ -88,7 +88,7 @@ hugo new about.md
 hugo new post/first_post.md
 ```
 
-__blog\content\about.md__と__blog\content\post\first_post.md__が生成された。
+**blog\content\about.md**と**blog\content\post\first_post.md**が生成された。
 これらには、Front Matterという、記事のメタ情報が自動で書き込まれる。
 デフォルトで書き込まれるのは、日付 (__date__)、ドラフトフラグ (__draft__)、タイトル (__title__)だけだが、
 [__Archetypes__](https://gohugo.io/content/archetypes/)という機能でカスタマイズできる。
@@ -100,7 +100,7 @@ about.mdとfirst_post.mdには適当に記事の内容を書いておく。
 
 次に[テーマ](https://gohugo.io/themes/overview/)を設定する。テーマを使えば、自分でレイアウトを書く必要がない。
 
-テーマは[__Hugo Themes__](https://github.com/spf13/hugoThemes)にリストされていて、ひとつひとつ選んでインストールもできるけど、今回は全部いっぺんにインストールして色々見てみる。blogフォルダ内で以下を実行すると、__blog\themes\__に全テーマがインストールされる。
+テーマは[__Hugo Themes__](https://github.com/spf13/hugoThemes)にリストされていて、ひとつひとつ選んでインストールもできるけど、今回は全部いっぺんにインストールして色々見てみる。blogフォルダ内で以下を実行すると、<strong>blog\themes\\</strong>に全テーマがインストールされる。
 
 ```cmd
 git clone --recursive https://github.com/spf13/hugoThemes.git themes
@@ -114,9 +114,9 @@ git clone --recursive https://github.com/spf13/hugoThemes.git themes
 hugo server -t angels-ladder -D -w
 ```
 
-`-t`でテーマを指定している。指定するのは__blog\themes\__内のフォルダ名。`-D`はドラフト記事をビルドしたいときにつけるオプション。さっき作ったabout.mdとfirst_post.mdは、そのFront Matterのdraftがtrueになっていて、つまりドラフトなので、`-D`を付けないとビルドされない。`-w`は[__LiveReload__](https://gohugo.io/extras/livereload/)を有効にするフラグで、付けておくとソースを修正したら自動でリビルドとブラウザのリロードが実行される。(変更を監視されるのはサブフォルダ内だけ。config.tomlの変更は無視される。)
+`-t`でテーマを指定している。指定するのは<strong>blog\themes\\</strong>内のフォルダ名。`-D`はドラフト記事をビルドしたいときにつけるオプション。さっき作ったabout.mdとfirst_post.mdは、そのFront Matterのdraftがtrueになっていて、つまりドラフトなので、`-D`を付けないとビルドされない。`-w`は[__LiveReload__](https://gohugo.io/extras/livereload/)を有効にするフラグで、付けておくとソースを修正したら自動でリビルドとブラウザのリロードが実行される。(変更を監視されるのはサブフォルダ内だけ。config.tomlの変更は無視される。)
 
-サーバには__http://localhost:1313/__でアクセスできる。今回指定したテーマangels-ladderだと、トップページにfirst_post.mdの記事へのリンクがあり、その内容を確認できる。about.mdの方はリンクはなく、直接__http://localhost:1313/about/__アクセスしないと見れない。この辺りはテーマ(と設定?)によって異なるのかな。
+サーバには<strong>http://localhost:1313/</strong>でアクセスできる。今回指定したテーマangels-ladderだと、トップページにfirst_post.mdの記事へのリンクがあり、その内容を確認できる。about.mdの方はリンクはなく、直接<strong>http://localhost:1313/about/</strong>アクセスしないと見れない。この辺りはテーマ(と設定?)によって異なるのかな。
 まあabout.mdは試しに作ってみただけなので消しておく。
 
 `hugo server`の`-t`に与える値を変えれば簡単にテーマを切り替えられるので、いろいろ見てみる。
@@ -137,7 +137,7 @@ blogフォルダ内で、いったんthemesを消してから以下を実行し�
 > git submodule add https://github.com/dim0627/hugo_theme_robust.git themes/hugo_theme_robust
 ```
 
-ここでは、`git init`でblogフォルダをGitリポジトリにして、`git submodule add`で__hugo_theme_robust__ (RobustのGitHubプロジェクト)を[サブモジュール](https://git-scm.com/book/ja/v1/Git-%E3%81%AE%E3%81%95%E3%81%BE%E3%81%96%E3%81%BE%E3%81%AA%E3%83%84%E3%83%BC%E3%83%AB-%E3%82%B5%E3%83%96%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB)として追加している。
+ここでは、`git init`でblogフォルダをGitリポジトリにして、`git submodule add`で**hugo_theme_robust** (RobustのGitHubプロジェクト)を[サブモジュール](https://git-scm.com/book/ja/v1/Git-%E3%81%AE%E3%81%95%E3%81%BE%E3%81%96%E3%81%BE%E3%81%AA%E3%83%84%E3%83%BC%E3%83%AB-%E3%82%B5%E3%83%96%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB)として追加している。
 こうすることで、blogとhugo_theme_robustを別々のリポジトリとして管理しつつ、hugo_theme_robustをblogの一部として使うことができる。
 
 <br>
@@ -159,7 +159,7 @@ config.tomlに`theme = "hugo_theme_robust"`を追記しておく。
                 * hoge.html
                 * foo.html
 
-Hugoはこれをビルドするとき、layouts内には__blog\layouts\hoge.html__と__blog\thmes\hugo_theme_robust\layouts\foo.html__があるものとして処理してくれる。テーマをちょっとカスタマイズしたいときに、テーマのソースをいじらないでいいのが便利。
+Hugoはこれをビルドするとき、layouts内には**blog\layouts\hoge.html**と**blog\thmes\hugo_theme_robust\layouts\foo.html**があるものとして処理してくれる。テーマをちょっとカスタマイズしたいときに、テーマのソースをいじらないでいいのが便利。
 
 <br>
 
@@ -184,7 +184,7 @@ blog内の変更をコミットして、GitHubにblogという名のリポジト
 
 <br>
 
-また、ここで、__gh-pages__というブランチを作り、中身を空にして、masterとは別途チェックアウトしておく。
+また、ここで、**gh-pages**というブランチを作り、中身を空にして、masterとは別途チェックアウトしておく。
 コマンドは以下。
 
 ```cmd
@@ -197,14 +197,14 @@ blog内の変更をコミットして、GitHubにblogという名のリポジト
 > git clone -b gh-pages git@github.com:kaitoy/blog.git pages
 ```
 
-これでgh-pagesブランチが__blog\pages\__フォルダに展開された。
+これでgh-pagesブランチが<strong>blog\pages\\</strong>フォルダに展開された。
 
 因みにgh-pagesは、[以前のエントリ](https://www.kaitoy.xyz/2015/08/15/github-pages-and-jekyll/#github-pages%E5%91%B3%E8%A6%8B)にも書いたが、GitHub Pagesで公開するサイトを置く特別なブランチ。
 
 (2016/8/18追記: [今はgh-pagesブランチは不要。](https://www.kaitoy.xyz/2016/08/18/simpler-github-pages-publishing/))
 
 # ビルド・デプロイ
-ビルドコマンドは単に`hugo`。ビルド成果物はデフォルトで__public__というフォルダに入る。
+ビルドコマンドは単に`hugo`。ビルド成果物はデフォルトで**public**というフォルダに入る。
 ここでは、pagesフォルダに入るように以下のコマンドでビルドする。
 
 ```cmd
@@ -221,7 +221,7 @@ blog内の変更をコミットして、GitHubにblogという名のリポジト
 
 1. [__VALUE-DOMAIN__](https://www.value-domain.com/)でkaitoy.xyzを取得。
 2. VALUE-DOMAINのDNS設定に`cname tbd kaitoy.github.io.`を追加。
-3. gh-pagesブランチのルートに__CNAME__というファイルを作り、__www.kaitoy.xyz__とだけ書いておく。
-4. config.tomlのbaseurlを__http://www.kaitoy.xyz__に変更。ビルドしてプッシュ。
+3. gh-pagesブランチのルートに**CNAME**というファイルを作り、**www.kaitoy.xyz**とだけ書いておく。
+4. config.tomlのbaseurlを**http://www.kaitoy.xyz**に変更。ビルドしてプッシュ。
 
 以上でブログサイト立ち上げ完了。あとはテーマをカスタマイズしたり、ひたすらエントリを書く。

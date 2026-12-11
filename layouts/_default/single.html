@@ -3,7 +3,13 @@
 <main>
 
     <div class="single-post">
-        {{ partial "list-item" . }}
+        <div class="item">
+            <h1 class="post-title">{{ .Title }}</h1>
+            <h5>{{ .Description | default (.Date.Format (.Site.Params.dateFormat | default "January 2, 2006")) }}</h5>
+            {{ range .Params.tags }}
+            <a href="{{ printf "tags/%s/" (. | urlize) | absURL }}"><kbd class="item-tag">{{ . }}</kbd></a>
+            {{ end }}
+        </div>
 
         <div class="cover">
             <a href="{{ .RelPermalink }}">
@@ -79,7 +85,7 @@
         </div>
     {{ end }}
 
-    {{ if and .Site.DisqusShortname (not .Params.disableComments) }}
+    {{ if and .Site.Config.Services.Disqus.Shortname (not .Params.disableComments) }}
 
         <h4 class="page-header">Comments</h4>
 

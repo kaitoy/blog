@@ -4,7 +4,7 @@ date = "2015-08-11T22:35:09-06:00"
 draft = false
 cover = "teamedio_logo.svg"
 slug = "daily-stand-up-meetings-are-a-good-tool-for-a-bad-manager"
-tags = [ "yegor256 ", "management" ]
+tags = [ "yegor256", "management" ]
 title = "スタンドアップミーティングはダメマネージャーが好む手法"
 +++
 

@@ -91,7 +91,7 @@ Actionは[Flux Standard Action (FSA)](https://github.com/redux-utilities/flux-st
 `type`は、
 
 - FSAであるためにはstringであればいいけど、[文字列リテラル型](https://typescript-jp.gitbook.io/deep-dive/type-system/literal-types#riteraru)にしておくとエディタの補完が利いたり型チェックが利いてうれしい。
-- [domain/eventName](https://redux.js.org/style-guide/style-guide#write-action-types-as-domaineventname)というコンベンションで書くのがいい。つまり、ドメインで名前空間を分けて、キャメルケースで書く。ドメインは大抵はモデル名にしておけばいい。(ただし、そのドメインのReducerやSaga__だけ__がそのActionに反応するというわけでは__必ずしもない__。)
+- [domain/eventName](https://redux.js.org/style-guide/style-guide#write-action-types-as-domaineventname)というコンベンションで書くのがいい。つまり、ドメインで名前空間を分けて、キャメルケースで書く。ドメインは大抵はモデル名にしておけばいい。(ただし、そのドメインのReducerやSaga**だけ**がそのActionに反応するというわけでは**必ずしもない**。)
 - `eventName`の部分は[命令的より宣言的](https://medium.com/magnetis-backstage/why-action-is-a-bad-name-for-a-redux-action-68bec375539e)であるべき。([AffectよりEffect、動詞的より名詞的](https://decembersoft.com/posts/a-simple-naming-convention-for-action-creators-in-redux-js/)という意見もあるけど、意図することはだいたい同じな気がする。)特に、[setXXXXみたいなsetterにしてしまうのはありがちな間違い](https://mobile.twitter.com/dan_abramov/status/800310624009994240)。ReduxはView側で何が起こったかと、それによってStateがどう変わるかとを分離することで保守性を高めるライブラリだけど、setterなActionは明らかにそれらがごっちゃになっている。ごっちゃになると、Stateの内部構造がView側のイベントハンドラ(など)に[リーク](https://en.wikipedia.org/wiki/Leaky_abstraction)して、Reduxのうまみが減る。
 - `eventName`を`xxxButtonClicked`みたいな感じにしてViewのイベントと紐づけちゃうのも、ViewとStateとの結合度が不必要に高まるのでよくない。例えば、あるモデルをフェッチするというActionは状態管理の観点ではひとつでいいわけだけど、ViewのイベントベースでActionを考えると、XX画面ロードActionでフェッチして、YYボタンクリックActionでも同じモデルをフェッチして、という感じで、State側が冗長になったり複雑になったりしてしまう。
 

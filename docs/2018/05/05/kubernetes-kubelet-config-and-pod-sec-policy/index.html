@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="ja">
     <head>
         <script data-ad-client="ca-pub-6244473643910448" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 
 <meta name="google-site-verification" content="9qs7VjxtSrYMqw5OElxCdKv_gnssSRi6acB2iYlZnGA" />
 <meta property="og:url" content="https://www.kaitoy.xyz/2018/05/05/kubernetes-kubelet-config-and-pod-sec-policy/">
 <meta property="og:site_name" content="To Be Decided">
-<meta name="twitter:card" content="summary"></meta>
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.kaitoy.xyz/2018/05/05/kubernetes-kubelet-config-and-pod-sec-policy/">
 
 
@@ -14,17 +14,20 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Kubernetes 1.10のkubeletの起動オプションをKubelet ConfigファイルとPodSecurityPolicyで置き換える | To Be Decided">
   <title>Kubernetes 1.10のkubeletの起動オプションをKubelet ConfigファイルとPodSecurityPolicyで置き換える | To Be Decided</title>
+  
   <meta property="og:description" content="「Kubernetes 1.10をスクラッチから全手動で構築」、「Kubernetes 1.10のクラスタにWeave Netをデプロイする」の続き。
-
 kubeletの起動オプションの代わりに、Kubelet ConfigファイルとPodSecurityPolicyを使うように変更した話。
-
-ついでにkube-proxyとkube-schedulerもConfigファイルを使うようにした。">
+ついでにkube-proxyとkube-schedulerもConfigファイルを使うようにした。
+">
   <meta name="description" content="「Kubernetes 1.10をスクラッチから全手動で構築」、「Kubernetes 1.10のクラスタにWeave Netをデプロイする」の続き。
-
 kubeletの起動オプションの代わりに、Kubelet ConfigファイルとPodSecurityPolicyを使うように変更した話。
-
-ついでにkube-proxyとkube-schedulerもConfigファイルを使うようにした。">
+ついでにkube-proxyとkube-schedulerもConfigファイルを使うようにした。
+">
+  
+  
   <meta property="og:image" content="https://www.kaitoy.xyz/images/kubernetes.png">
+  <meta property="article:published_time" content="2018-05-05T21:54:30&#43;09:00">
+  <meta property="article:modified_time" content="2024-08-20T23:27:43&#43;09:00">
 
 
 
@@ -108,21 +111,21 @@ kubeletの起動オプションの代わりに、Kubelet ConfigファイルとPo
 
 
 <script>$(document).on('click', function() { $('.collapse').collapse('hide'); })</script>
- <meta name="generator" content="Hugo 0.55.1" />
+ <meta name="generator" content="Hugo 0.172.0">
         
         
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-65248565-1"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-G97XK5KES5"></script>
         <script>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments)};
           gtag('js', new Date());
 
-          gtag('config', 'UA-65248565-1');
+          gtag('config', 'G-G97XK5KES5');
         </script>
         
-    </head>
 
-    
+        
+    </head>
 
     <body>
          
@@ -188,28 +191,18 @@ kubeletの起動オプションの代わりに、Kubelet ConfigファイルとPo
 
     <div class="single-post">
         <div class="item">
-
-    
-    
-    
-
-    
-    
-
-    <h4 class="post-title"><a href="/2018/05/05/kubernetes-kubelet-config-and-pod-sec-policy/">Kubernetes 1.10のkubeletの起動オプションをKubelet ConfigファイルとPodSecurityPolicyで置き換える</a></h4>
-    <h5>Sat, May 5, 2018</h5>
-    
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
-    
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
-    
-
-</div>
-
+            <h1 class="post-title">Kubernetes 1.10のkubeletの起動オプションをKubelet ConfigファイルとPodSecurityPolicyで置き換える</h1>
+            <h5>Sat, May 5, 2018</h5>
+            
+            <a href="https://www.kaitoy.xyz/tags/kubernetes/"><kbd class="item-tag">Kubernetes</kbd></a>
+            
+            <a href="https://www.kaitoy.xyz/tags/docker/"><kbd class="item-tag">docker</kbd></a>
+            
+        </div>
 
         <div class="cover">
             <a href="/2018/05/05/kubernetes-kubelet-config-and-pod-sec-policy/">
-                <img src="https://www.kaitoy.xyz/images/kubernetes.png" alt="Kubernetes 1.10のkubeletの起動オプションをKubelet ConfigファイルとPodSecurityPolicyで置き換える">
+                <img src="https://www.kaitoy.xyz//images/kubernetes.png" alt="Kubernetes 1.10のkubeletの起動オプションをKubelet ConfigファイルとPodSecurityPolicyで置き換える">
             </a>
         </div>
 
@@ -217,25 +210,23 @@ kubeletの起動オプションの代わりに、Kubelet ConfigファイルとPo
         <h4 class="page-header">Table of Contents</h4>
         <aside>
             <nav id="TableOfContents">
-<ul>
-<li><a href="#kubelet-configファイル">Kubelet Configファイル</a>
-<ul>
-<li><a href="#podsecuritypolicy">PodSecurityPolicy</a></li>
-<li><a href="#kube-proxy-configファイル">Kube Proxy Configファイル</a></li>
-<li><a href="#kube-scheduler-confファイル">Kube Scheduler Confファイル</a></li>
-</ul></li>
-</ul>
+  <ul>
+    <li><a href="#kubelet-configファイル">Kubelet Configファイル</a>
+      <ul>
+        <li><a href="#podsecuritypolicy">PodSecurityPolicy</a></li>
+        <li><a href="#kube-proxy-configファイル">Kube Proxy Configファイル</a></li>
+        <li><a href="#kube-scheduler-confファイル">Kube Scheduler Confファイル</a></li>
+      </ul>
+    </li>
+  </ul>
 </nav>
         </aside>
         <hr>
         
 
         <br> <div class="text-justify"><p>「<a href="https://www.kaitoy.xyz/2018/04/17/kubernetes110-from-scratch/">Kubernetes 1.10をスクラッチから全手動で構築</a>」、「<a href="https://www.kaitoy.xyz/2018/05/04/kubernetes-with-weave-net/">Kubernetes 1.10のクラスタにWeave Netをデプロイする</a>」の続き。</p>
-
 <p>kubeletの起動オプションの代わりに、Kubelet ConfigファイルとPodSecurityPolicyを使うように変更した話。</p>
-
 <p>ついでにkube-proxyとkube-schedulerもConfigファイルを使うようにした。</p>
-
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 
 <ins class="adsbygoogle"
@@ -248,266 +239,249 @@ kubeletの起動オプションの代わりに、Kubelet ConfigファイルとPo
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 
-
-<h1 id="kubelet-configファイル">Kubelet Configファイル</h1>
-
+<h2 id="kubelet-configファイル">Kubelet Configファイル</h2>
 <p><code>journalctl -u kubelet</code>すると、以下の警告が出ている。</p>
-
-<pre><code>Apr 28 15:31:39 k8s-master kubelet[1370]: Flag --address has been deprecated, This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
-Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --pod-manifest-path has been deprecated, This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
-Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --cluster-dns has been deprecated, This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
-Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --cluster-domain has been deprecated, This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
-Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --authorization-mode has been deprecated, This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
-Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --client-ca-file has been deprecated, This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
-Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --cgroup-driver has been deprecated, This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
-Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --tls-min-version has been deprecated, This parameter should be set via the config file specified by the Kubelet's --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
+<pre tabindex="0"><code>Apr 28 15:31:39 k8s-master kubelet[1370]: Flag --address has been deprecated, This parameter should be set via the config file specified by the Kubelet&#39;s --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
+Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --pod-manifest-path has been deprecated, This parameter should be set via the config file specified by the Kubelet&#39;s --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
+Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --cluster-dns has been deprecated, This parameter should be set via the config file specified by the Kubelet&#39;s --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
+Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --cluster-domain has been deprecated, This parameter should be set via the config file specified by the Kubelet&#39;s --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
+Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --authorization-mode has been deprecated, This parameter should be set via the config file specified by the Kubelet&#39;s --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
+Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --client-ca-file has been deprecated, This parameter should be set via the config file specified by the Kubelet&#39;s --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
+Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --cgroup-driver has been deprecated, This parameter should be set via the config file specified by the Kubelet&#39;s --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
+Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --tls-min-version has been deprecated, This parameter should be set via the config file specified by the Kubelet&#39;s --config flag. See https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/ for more information.
 Apr 28 15:31:40 k8s-master kubelet[1370]: Flag --allow-privileged has been deprecated, will be removed in a future version
-</code></pre>
-
-<p>kubeletのいくつかのオプションは、<a href="https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/">https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/</a> を参照してKubelet Configファイルのほうに書けとある。</p>
-
+</code></pre><p>kubeletのいくつかのオプションは、<a href="https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/">https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/</a> を参照してKubelet Configファイルのほうに書けとある。</p>
 <p>参照先のマニュアルには現時点でほぼ何も書いてないし、ググっても情報が無いので、<a href="https://github.com/kubernetes/kubernetes/blob/release-1.10/pkg/kubelet/apis/kubeletconfig/v1beta1/types.go">ソース</a>を見てそれっぽく書いてみた。</p>
-
 <p>将来的に調整しそうなパラメータは、Kubelet Configファイルにデフォルト値とともにコメントとして書き出している。</p>
-<div class="highlight"><pre style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"># DNS_SERVER_IP=10.0.0.10
-# DNS_DOMAIN=&#34;cluster.local&#34;
-# cat &gt; /etc/kubernetes/kubelet.conf &lt;&lt; EOF
-kind: KubeletConfiguration
-apiVersion: kubelet.config.k8s.io/v1beta1
-featureGates:
-  RotateKubeletServerCertificate: true
-address: &#34;0.0.0.0&#34;
-staticPodPath: &#34;/etc/kubernetes/manifests&#34;
-clusterDNS: [&#34;${DNS_SERVER_IP}&#34;]
-clusterDomain: &#34;${DNS_DOMAIN}&#34;
-authorization:
-  mode: Webhook
-  webhook:
-    cacheAuthorizedTTL: &#34;5m0s&#34;
-    cacheUnauthorizedTTL: &#34;30s&#34;
-authentication:
-  x509:
-    clientCAFile: &#34;/etc/kubernetes/pki/ca.crt&#34;
-  webhook:
-    enabled: false
-    cacheTTL: &#34;0s&#34;
-  anonymous:
-    enabled: false
-cgroupDriver: &#34;cgroupfs&#34;
-tlsMinVersion: &#34;VersionTLS12&#34;
-tlsCipherSuites:
-- &#34;TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256&#34;
-- &#34;TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384&#34;
-- &#34;TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256&#34;
-- &#34;TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384&#34;
-readOnlyPort: 0
-# port: 10250
-# containerLogMaxSize: &#34;10Mi&#34;
-# containerLogMaxFiles: 5
-# evictionHard:
-#   imagefs.available: &#34;15%&#34;
-#   memory.available: &#34;100Mi&#34;
-#   nodefs.available: &#34;10%&#34;
-#   nodefs.inodesFree: &#34;5%&#34;
-# evictionMaxPodGracePeriod: 0
-# evictionPressureTransitionPeriod: &#34;5m0s&#34;
-# fileCheckFrequency: &#34;20s&#34;
-# imageGCHighThresholdPercent: 85
-# imageGCLowThresholdPercent: 80
-# maxOpenFiles: 1000000
-# maxPods: 110
-# imageMinimumGCAge: &#34;2m0s&#34;
-# nodeStatusUpdateFrequency: &#34;10s&#34;
-# runtimeRequestTimeout: &#34;2m0s&#34;
-# streamingConnectionIdleTimeout: &#34;4h0m0s&#34;
-# syncFrequency: &#34;1m0s&#34;
-# volumeStatsAggPeriod: &#34;1m0s&#34;
-EOF
-# PAUSE_IMAGE=k8s.gcr.io/pause-amd64:3.1
-# cat &gt; /etc/systemd/system/kubelet.service &lt;&lt; EOF
-[Unit]
-Description=Kubernetes Kubelet
-Documentation=https://github.com/kubernetes/kubernetes
-After=docker.service
-Requires=docker.service
-
-[Service]
-User=root
-Group=root
-ExecStart=/usr/bin/kubelet \\
-  --allow-privileged=true \\
-  --config=/etc/kubernetes/kubelet.conf \\
-  --bootstrap-kubeconfig=/etc/kubernetes/bootstrap.kubeconfig \\
-  --kubeconfig=/etc/kubernetes/kubelet.kubeconfig \\
-  --network-plugin=cni \\
-  --cni-conf-dir=/etc/cni/net.d \\
-  --cni-bin-dir=/opt/cni/bin \\
-  --cert-dir=/etc/kubernetes/pki \\
-  --rotate-certificates=true \\
-  --v=2 \\
-  --pod-infra-container-image=${PAUSE_IMAGE}
-Restart=always
-RestartSec=10s
-
-[Install]
-WantedBy=multi-user.target
-EOF
-# systemctl daemon-reload
-# systemctl restart kubelet</code></pre></div>
-<p><br></p>
-
+<div class="highlight"><pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span><span style="color:#aaa">#</span> <span style="color:#40ffff">DNS_SERVER_IP</span>=10.0.0.10
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> <span style="color:#40ffff">DNS_DOMAIN</span>=<span style="color:#ed9d13">&#34;cluster.local&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> cat &gt; /etc/kubernetes/kubelet.conf &lt;&lt; EOF
+</span></span><span style="display:flex;"><span><span style="color:#ccc">kind: KubeletConfiguration
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">apiVersion: kubelet.config.k8s.io/v1beta1
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">featureGates:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  RotateKubeletServerCertificate: true
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">address: &#34;0.0.0.0&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">staticPodPath: &#34;/etc/kubernetes/manifests&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">clusterDNS: [&#34;${DNS_SERVER_IP}&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">clusterDomain: &#34;${DNS_DOMAIN}&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">authorization:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  mode: Webhook
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  webhook:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    cacheAuthorizedTTL: &#34;5m0s&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    cacheUnauthorizedTTL: &#34;30s&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">authentication:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  x509:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    clientCAFile: &#34;/etc/kubernetes/pki/ca.crt&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  webhook:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    enabled: false
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    cacheTTL: &#34;0s&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  anonymous:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    enabled: false
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">cgroupDriver: &#34;cgroupfs&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">tlsMinVersion: &#34;VersionTLS12&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">tlsCipherSuites:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">- &#34;TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">- &#34;TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">- &#34;TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">- &#34;TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">readOnlyPort: 0
+</span></span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> port: <span style="color:#3677a9">10250</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> containerLogMaxSize: <span style="color:#ed9d13">&#34;10Mi&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> containerLogMaxFiles: <span style="color:#3677a9">5</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> evictionHard:
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span>   imagefs.available: <span style="color:#ed9d13">&#34;15%&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span>   memory.available: <span style="color:#ed9d13">&#34;100Mi&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span>   nodefs.available: <span style="color:#ed9d13">&#34;10%&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span>   nodefs.inodesFree: <span style="color:#ed9d13">&#34;5%&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> evictionMaxPodGracePeriod: <span style="color:#3677a9">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> evictionPressureTransitionPeriod: <span style="color:#ed9d13">&#34;5m0s&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> fileCheckFrequency: <span style="color:#ed9d13">&#34;20s&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> imageGCHighThresholdPercent: <span style="color:#3677a9">85</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> imageGCLowThresholdPercent: <span style="color:#3677a9">80</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> maxOpenFiles: <span style="color:#3677a9">1000000</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> maxPods: <span style="color:#3677a9">110</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> imageMinimumGCAge: <span style="color:#ed9d13">&#34;2m0s&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> nodeStatusUpdateFrequency: <span style="color:#ed9d13">&#34;10s&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> runtimeRequestTimeout: <span style="color:#ed9d13">&#34;2m0s&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> streamingConnectionIdleTimeout: <span style="color:#ed9d13">&#34;4h0m0s&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> syncFrequency: <span style="color:#ed9d13">&#34;1m0s&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> volumeStatsAggPeriod: <span style="color:#ed9d13">&#34;1m0s&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ccc">EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> <span style="color:#40ffff">PAUSE_IMAGE</span>=k8s.gcr.io/pause-amd64:3.1
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> cat &gt; /etc/systemd/system/kubelet.service &lt;&lt; EOF
+</span></span><span style="display:flex;"><span><span style="color:#ccc">[Unit]
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Description=Kubernetes Kubelet
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Documentation=https://github.com/kubernetes/kubernetes
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">After=docker.service
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Requires=docker.service
+</span></span></span><span style="display:flex;"><span><span style="color:#a61717;background-color:#e3d2d2">
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">[Service]
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">User=root
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Group=root
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">ExecStart=/usr/bin/kubelet \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --allow-privileged=true \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --config=/etc/kubernetes/kubelet.conf \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --bootstrap-kubeconfig=/etc/kubernetes/bootstrap.kubeconfig \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --kubeconfig=/etc/kubernetes/kubelet.kubeconfig \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --network-plugin=cni \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --cni-conf-dir=/etc/cni/net.d \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --cni-bin-dir=/opt/cni/bin \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --cert-dir=/etc/kubernetes/pki \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --rotate-certificates=true \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --v=2 \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --pod-infra-container-image=${PAUSE_IMAGE}
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Restart=always
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">RestartSec=10s
+</span></span></span><span style="display:flex;"><span><span style="color:#a61717;background-color:#e3d2d2">
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">[Install]
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">WantedBy=multi-user.target
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> systemctl daemon-reload
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> systemctl restart kubelet
+</span></span></code></pre></div><br>
 <p><code>--allow-privileged</code>だけは、警告が出てるけどKubelet Configファイルで設定できない。</p>
-
-<h2 id="podsecuritypolicy">PodSecurityPolicy</h2>
-
+<h3 id="podsecuritypolicy">PodSecurityPolicy</h3>
 <p><code>--allow-privileged</code>は非推奨。
 どうも代わりに<a href="https://kubernetes.io/docs/concepts/policy/pod-security-policy/">PodSecurityPolicy</a>で制御しろということのようだ。</p>
-
 <p>PodSecurityPolicyを使うにはまず、kube-apiserverの起動オプションの<code>--enable-admission-plugins</code>に<code>PodSecurityPolicy</code>を追加する必要がある。</p>
-
 <p>で、privilegedななんでもできるPodSecurityPolicyと、それを使うロールを作成する。
 因みにPodSecurityPolicyは名前空間に属さない。</p>
-<div class="highlight"><pre style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"># kubectl create -f- &lt;&lt;EOF
-apiVersion: policy/v1beta1
-kind: PodSecurityPolicy
-metadata:
-  name: privileged
-spec:
-  privileged: true
-  hostIPC: true
-  hostPID: true
-  hostNetwork: true
-  hostPorts:
-  - min: 0
-    max: 65535
-  volumes:
-  - &#34;*&#34;
-  fsGroup:
-    rule: &#34;RunAsAny&#34;
-  runAsUser:
-    rule: &#34;RunAsAny&#34;
-  supplementalGroups:
-    rule: &#34;RunAsAny&#34;
-  allowPrivilegeEscalation: true
-  allowedCapabilities:
-  - &#34;*&#34;
-  seLinux:
-    rule: &#34;RunAsAny&#34;
-EOF
-# kubectl -n kube-system create role psp:privileged --verb=use --resource=podsecuritypolicy --resource-name=privileged
-# kubectl -n weave create role psp:privileged --verb=use --resource=podsecuritypolicy --resource-name=privileged</code></pre></div>
-<p>今のところ、privilegedなPodSecurityPolicyが必要なService AccountはWeave Netのkube-system:weave-netと、Weave Scopeのweave:weave-scopeとweave:default。
+<div class="highlight"><pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span><span style="color:#aaa">#</span> kubectl create -f- &lt;&lt;EOF
+</span></span><span style="display:flex;"><span><span style="color:#ccc">apiVersion: policy/v1beta1
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">kind: PodSecurityPolicy
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">metadata:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  name: privileged
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">spec:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  privileged: true
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  hostIPC: true
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  hostPID: true
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  hostNetwork: true
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  hostPorts:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  - min: 0
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    max: 65535
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  volumes:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  - &#34;*&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  fsGroup:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    rule: &#34;RunAsAny&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  runAsUser:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    rule: &#34;RunAsAny&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  supplementalGroups:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    rule: &#34;RunAsAny&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  allowPrivilegeEscalation: true
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  allowedCapabilities:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  - &#34;*&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  seLinux:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    rule: &#34;RunAsAny&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> kubectl -n kube-system create role psp:privileged --verb=use --resource=podsecuritypolicy --resource-name=privileged
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> kubectl -n weave create role psp:privileged --verb=use --resource=podsecuritypolicy --resource-name=privileged
+</span></span></code></pre></div><p>今のところ、privilegedなPodSecurityPolicyが必要なService AccountはWeave Netのkube-system:weave-netと、Weave Scopeのweave:weave-scopeとweave:default。
 こいつらに上記ロールをバインドする。</p>
-<div class="highlight"><pre style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"># kubectl -n kube-system create rolebinding weave-net:psp:privileged --role=psp:privileged --serviceaccount=kube-system:weave-net
-# kubectl -n weave create rolebinding weave-scope:psp:privileged --role=psp:privileged --serviceaccount=weave:weave-scope
-# kubectl -n weave create rolebinding weave-default:psp:privileged --role=psp:privileged --serviceaccount=weave:default</code></pre></div>
-<p><br></p>
-
+<div class="highlight"><pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span><span style="color:#aaa">#</span> kubectl -n kube-system create rolebinding weave-net:psp:privileged --role=psp:privileged --serviceaccount=kube-system:weave-net
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> kubectl -n weave create rolebinding weave-scope:psp:privileged --role=psp:privileged --serviceaccount=weave:weave-scope
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> kubectl -n weave create rolebinding weave-default:psp:privileged --role=psp:privileged --serviceaccount=weave:default
+</span></span></code></pre></div><br>
 <p>あと、CoreDNS用のPodSecurityPolicyとロールを作ってバインドする。</p>
-<div class="highlight"><pre style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"># kubectl apply -f- &lt;&lt;EOF
-apiVersion: policy/v1beta1
-kind: PodSecurityPolicy
-metadata:
-  name: coredns
-spec:
-  privileged: false
-  hostIPC: false
-  hostPID: false
-  hostNetwork: false
-  hostPorts:
-  - min: 0
-    max: 65535
-  volumes:
-  - &#34;configMap&#34;
-  - &#34;secret&#34;
-  fsGroup:
-    rule: &#34;RunAsAny&#34;
-  runAsUser:
-    rule: &#34;RunAsAny&#34;
-  supplementalGroups:
-    rule: &#34;RunAsAny&#34;
-  allowPrivilegeEscalation: true
-  seLinux:
-    rule: &#34;RunAsAny&#34;
-EOF
-# kubectl -n kube-system create role psp:coredns --verb=use --resource=podsecuritypolicy --resource-name=coredns
-# kubectl -n kube-system create rolebinding coredns:psp:coredns --role=psp:coredns --serviceaccount=kube-system:coredns</code></pre></div>
-<p><br></p>
-
+<div class="highlight"><pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span><span style="color:#aaa">#</span> kubectl apply -f- &lt;&lt;EOF
+</span></span><span style="display:flex;"><span><span style="color:#ccc">apiVersion: policy/v1beta1
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">kind: PodSecurityPolicy
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">metadata:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  name: coredns
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">spec:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  privileged: false
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  hostIPC: false
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  hostPID: false
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  hostNetwork: false
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  hostPorts:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  - min: 0
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    max: 65535
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  volumes:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  - &#34;configMap&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  - &#34;secret&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  fsGroup:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    rule: &#34;RunAsAny&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  runAsUser:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    rule: &#34;RunAsAny&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  supplementalGroups:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    rule: &#34;RunAsAny&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  allowPrivilegeEscalation: true
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  seLinux:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">    rule: &#34;RunAsAny&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> kubectl -n kube-system create role psp:coredns --verb=use --resource=podsecuritypolicy --resource-name=coredns
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> kubectl -n kube-system create rolebinding coredns:psp:coredns --role=psp:coredns --serviceaccount=kube-system:coredns
+</span></span></code></pre></div><br>
 <p>これで晴れてkubeletから<code>--allow-privileged</code>を外せる、と思ったら、外したら動かなかった。
 どうも現時点では<a href="https://github.com/kubernetes/kubernetes/issues/58010">kubeletとPodSecurityPolicyが連携できていない</a>らしく、<code>--allow-privileged</code>は付けとかないといけないようだ。
 付けといても、PodSecurityPolicyでprivilegedをtrueにしないとprivilegedが許可されないので、動きとしては問題ない。</p>
-
 <p><code>--allow-privileged</code>はKubernetes 1.12で廃止される予定なので、それまでにはなんとかなるだろう。</p>
-
-<h2 id="kube-proxy-configファイル">Kube Proxy Configファイル</h2>
-
+<h3 id="kube-proxy-configファイル">Kube Proxy Configファイル</h3>
 <p>kube-proxyも<a href="https://github.com/kubernetes/kubernetes/blob/master/pkg/proxy/apis/config/types.go">Kube Proxy Config</a>というのがある。
 <a href="https://github.com/kubernetes/kubernetes/issues/50041">ドキュメントには載ってない</a>けど、使わないと警告が出るので適当に書いてみた。</p>
-<div class="highlight"><pre style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"># CLUSTER_CIDR=&#34;10.32.0.0/16&#34;
-# cat &gt; /etc/kubernetes/kube-proxy.conf &lt;&lt; EOF
-kind: KubeProxyConfiguration
-apiVersion: kubeproxy.config.k8s.io/v1alpha1
-featureGates:
-  RotateKubeletServerCertificate: true
-bindAddress: &#34;0.0.0.0&#34;
-clientConnection:
-  kubeconfig: &#34;/etc/kubernetes/kube-proxy.kubeconfig&#34;
-clusterCIDR: &#34;${CLUSTER_CIDR}&#34;
-EOF
-# cat &gt; /etc/systemd/system/kube-proxy.service &lt;&lt; EOF
-[Unit]
-Description=Kubernetes Kube Proxy
-Documentation=https://github.com/kubernetes/kubernetes
-After=network.target
-
-[Service]
-User=root
-Group=root
-ExecStart=/usr/bin/kube-proxy \\
-  --config=/etc/kubernetes/kube-proxy.conf \\
-  --v=2
-Restart=always
-RestartSec=10s
-
-[Install]
-WantedBy=multi-user.target
-EOF
-# systemctl daemon-reload
-# systemctl restart kube-proxy</code></pre></div>
-<h2 id="kube-scheduler-confファイル">Kube Scheduler Confファイル</h2>
-
+<div class="highlight"><pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span><span style="color:#aaa">#</span> <span style="color:#40ffff">CLUSTER_CIDR</span>=<span style="color:#ed9d13">&#34;10.32.0.0/16&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> cat &gt; /etc/kubernetes/kube-proxy.conf &lt;&lt; EOF
+</span></span><span style="display:flex;"><span><span style="color:#ccc">kind: KubeProxyConfiguration
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">apiVersion: kubeproxy.config.k8s.io/v1alpha1
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">featureGates:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  RotateKubeletServerCertificate: true
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">bindAddress: &#34;0.0.0.0&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">clientConnection:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  kubeconfig: &#34;/etc/kubernetes/kube-proxy.kubeconfig&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">clusterCIDR: &#34;${CLUSTER_CIDR}&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> cat &gt; /etc/systemd/system/kube-proxy.service &lt;&lt; EOF
+</span></span><span style="display:flex;"><span><span style="color:#ccc">[Unit]
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Description=Kubernetes Kube Proxy
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Documentation=https://github.com/kubernetes/kubernetes
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">After=network.target
+</span></span></span><span style="display:flex;"><span><span style="color:#a61717;background-color:#e3d2d2">
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">[Service]
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">User=root
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Group=root
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">ExecStart=/usr/bin/kube-proxy \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --config=/etc/kubernetes/kube-proxy.conf \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --v=2
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Restart=always
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">RestartSec=10s
+</span></span></span><span style="display:flex;"><span><span style="color:#a61717;background-color:#e3d2d2">
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">[Install]
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">WantedBy=multi-user.target
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> systemctl daemon-reload
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> systemctl restart kube-proxy
+</span></span></code></pre></div><h3 id="kube-scheduler-confファイル">Kube Scheduler Confファイル</h3>
 <p>kube-schedulerも<a href="https://github.com/kubernetes/kubernetes/blob/master/pkg/apis/componentconfig/v1alpha1/types.go">Kube Scheduler Conf</a>というのがある。
 例によってドキュメントには載ってないけど、使わないと警告が出るので適当に書いてみた。</p>
-<div class="highlight"><pre style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-console" data-lang="console"># cat &gt; /etc/kubernetes/kube-scheduler.conf &lt;&lt; EOF
-kind: KubeSchedulerConfiguration
-apiVersion: componentconfig/v1alpha1
-featureGates:
-  RotateKubeletServerCertificate: true
-healthzBindAddress: &#34;0.0.0.0&#34;
-clientConnection:
-  kubeconfig: &#34;/etc/kubernetes/kube-scheduler.kubeconfig&#34;
-EOF
-# cat &gt; /etc/systemd/system/kube-scheduler.service &lt;&lt; EOF
-[Unit]
-Description=Kubernetes Scheduler
-Documentation=https://github.com/kubernetes/kubernetes
-After=network.target
-
-[Service]
-User=kubernetes
-Group=kubernetes
-ExecStart=/usr/bin/kube-scheduler \\
-  --config=/etc/kubernetes/kube-scheduler.conf \\
-  --v=2
-Restart=always
-RestartSec=10s
-
-[Install]
-WantedBy=multi-user.target
-EOF
-# systemctl daemon-reload
-# systemctl restart kube-scheduler</code></pre></div></div>
+<div class="highlight"><pre tabindex="0" style="color:#d0d0d0;background-color:#202020;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-console" data-lang="console"><span style="display:flex;"><span><span style="color:#aaa">#</span> cat &gt; /etc/kubernetes/kube-scheduler.conf &lt;&lt; EOF
+</span></span><span style="display:flex;"><span><span style="color:#ccc">kind: KubeSchedulerConfiguration
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">apiVersion: componentconfig/v1alpha1
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">featureGates:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  RotateKubeletServerCertificate: true
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">healthzBindAddress: &#34;0.0.0.0&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">clientConnection:
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  kubeconfig: &#34;/etc/kubernetes/kube-scheduler.kubeconfig&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> cat &gt; /etc/systemd/system/kube-scheduler.service &lt;&lt; EOF
+</span></span><span style="display:flex;"><span><span style="color:#ccc">[Unit]
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Description=Kubernetes Scheduler
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Documentation=https://github.com/kubernetes/kubernetes
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">After=network.target
+</span></span></span><span style="display:flex;"><span><span style="color:#a61717;background-color:#e3d2d2">
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">[Service]
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">User=kubernetes
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Group=kubernetes
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">ExecStart=/usr/bin/kube-scheduler \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --config=/etc/kubernetes/kube-scheduler.conf \\
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">  --v=2
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">Restart=always
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">RestartSec=10s
+</span></span></span><span style="display:flex;"><span><span style="color:#a61717;background-color:#e3d2d2">
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">[Install]
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">WantedBy=multi-user.target
+</span></span></span><span style="display:flex;"><span><span style="color:#ccc">EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> systemctl daemon-reload
+</span></span><span style="display:flex;"><span><span style="color:#aaa">#</span> systemctl restart kube-scheduler
+</span></span></code></pre></div></div>
 
         <section class="share-buttons">
           <div class="fb-share-button share-button" data-href="https://www.kaitoy.xyz/2018/05/05/kubernetes-kubelet-config-and-pod-sec-policy/" data-layout="button_count" data-size="small"><a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fplugins%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">シェア</a></div>
@@ -575,15 +549,15 @@ EOF
     <h4 class="post-title"><a href="/2024/07/24/langchain-k8s-agent/">LangChainのAgentでKubernetes操作は楽になるのか</a></h4>
     <h5>Wed, Jul 24, 2024</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/genai"><kbd class="item-tag">GenAI</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/genai"><kbd class="item-tag">GenAI</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/openai"><kbd class="item-tag">OpenAI</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/openai"><kbd class="item-tag">OpenAI</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/gpt"><kbd class="item-tag">GPT</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/gpt"><kbd class="item-tag">GPT</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/langchain"><kbd class="item-tag">LangChain</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/langchain"><kbd class="item-tag">LangChain</kbd></a>
     
 
 </div>
@@ -599,11 +573,11 @@ EOF
     <h4 class="post-title"><a href="/2023/12/25/eks-pod-identity/">IRSAに代わるEKS Pod Identityをさわる</a></h4>
     <h5>Mon, Dec 25, 2023</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/aws"><kbd class="item-tag">AWS</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/aws"><kbd class="item-tag">AWS</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/eks"><kbd class="item-tag">eks</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/eks"><kbd class="item-tag">eks</kbd></a>
     
 
 </div>
@@ -619,17 +593,17 @@ EOF
     <h4 class="post-title"><a href="/2022/09/25/amazon-eks-pod-identity-webhook/">IAM Roles for Service AccountsをLocalStackとAmazon EKS Pod Identity Webhookで実装する</a></h4>
     <h5>Sun, Sep 25, 2022</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/aws"><kbd class="item-tag">AWS</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/aws"><kbd class="item-tag">AWS</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/eks"><kbd class="item-tag">eks</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/eks"><kbd class="item-tag">eks</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/iam"><kbd class="item-tag">iam</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/iam"><kbd class="item-tag">iam</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/irsa"><kbd class="item-tag">irsa</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/irsa"><kbd class="item-tag">irsa</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/localstack"><kbd class="item-tag">localstack</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/localstack"><kbd class="item-tag">localstack</kbd></a>
     
 
 </div>
@@ -645,15 +619,15 @@ EOF
     <h4 class="post-title"><a href="/2022/09/17/aws-irsa/">AWS EKSのIAM Roles for Service Accountsを完全に理解した</a></h4>
     <h5>Sat, Sep 17, 2022</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/aws"><kbd class="item-tag">AWS</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/aws"><kbd class="item-tag">AWS</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/eks"><kbd class="item-tag">eks</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/eks"><kbd class="item-tag">eks</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/iam"><kbd class="item-tag">iam</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/iam"><kbd class="item-tag">iam</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/irsa"><kbd class="item-tag">irsa</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/irsa"><kbd class="item-tag">irsa</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
 
 </div>
@@ -669,13 +643,13 @@ EOF
     <h4 class="post-title"><a href="/2022/09/10/crunchy-data-pgo-is-not-oss/">Crunchy DataのPostgreSQL Operator (PGO)はOSSじゃない</a></h4>
     <h5>Sat, Sep 10, 2022</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/postgresql"><kbd class="item-tag">postgresql</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/postgresql"><kbd class="item-tag">postgresql</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/pgo"><kbd class="item-tag">pgo</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/pgo"><kbd class="item-tag">pgo</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/license"><kbd class="item-tag">license</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/license"><kbd class="item-tag">license</kbd></a>
     
 
 </div>
@@ -691,19 +665,19 @@ EOF
     <h4 class="post-title"><a href="/2022/09/04/irsa-emu/">EKSの外でIAM Roles for Service Accountsっぽいことを実現するMutating Admission Webhookを作った</a></h4>
     <h5>Sun, Sep 4, 2022</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/eks"><kbd class="item-tag">eks</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/eks"><kbd class="item-tag">eks</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/irsa-emu"><kbd class="item-tag">irsa-emu</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/irsa-emu"><kbd class="item-tag">irsa-emu</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/localstack"><kbd class="item-tag">localstack</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/localstack"><kbd class="item-tag">localstack</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/vault"><kbd class="item-tag">vault</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/vault"><kbd class="item-tag">vault</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/aws"><kbd class="item-tag">AWS</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/aws"><kbd class="item-tag">AWS</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/iam"><kbd class="item-tag">iam</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/iam"><kbd class="item-tag">iam</kbd></a>
     
 
 </div>
@@ -719,13 +693,13 @@ EOF
     <h4 class="post-title"><a href="/2021/12/09/virtual-kubelet-liqo/">Liqoのvirtual-kubeletでKubernetesクラスタからk3sにPodをオフロードする</a></h4>
     <h5>Thu, Dec 9, 2021</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/k3s"><kbd class="item-tag">k3s</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/k3s"><kbd class="item-tag">k3s</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/virtual-kubelet"><kbd class="item-tag">virtual-kubelet</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/virtual-kubelet"><kbd class="item-tag">virtual-kubelet</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/liqo"><kbd class="item-tag">liqo</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/liqo"><kbd class="item-tag">liqo</kbd></a>
     
 
 </div>
@@ -741,13 +715,13 @@ EOF
     <h4 class="post-title"><a href="/2021/12/09/virtual-kubelet-admiralty/">Admiraltyのvirtual-kubeletでKubernetesクラスタからk3sにPodをオフロードする</a></h4>
     <h5>Thu, Dec 9, 2021</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/k3s"><kbd class="item-tag">k3s</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/k3s"><kbd class="item-tag">k3s</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/virtual-kubelet"><kbd class="item-tag">virtual-kubelet</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/virtual-kubelet"><kbd class="item-tag">virtual-kubelet</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/admiralty"><kbd class="item-tag">admiralty</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/admiralty"><kbd class="item-tag">admiralty</kbd></a>
     
 
 </div>
@@ -763,13 +737,13 @@ EOF
     <h4 class="post-title"><a href="/2021/08/16/k3s-on-eks/">EKSとオンプレVMとの間でk3sクラスタを組む</a></h4>
     <h5>Mon, Aug 16, 2021</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/k3s"><kbd class="item-tag">k3s</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/k3s"><kbd class="item-tag">k3s</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/aws"><kbd class="item-tag">AWS</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/aws"><kbd class="item-tag">AWS</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/eks"><kbd class="item-tag">eks</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/eks"><kbd class="item-tag">eks</kbd></a>
     
 
 </div>
@@ -785,9 +759,9 @@ EOF
     <h4 class="post-title"><a href="/2021/08/15/k3s-on-on-premises-k8s/">k3sをオンプレの手製Kubernetesクラスタで動かす</a></h4>
     <h5>Sun, Aug 15, 2021</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/k3s"><kbd class="item-tag">k3s</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/k3s"><kbd class="item-tag">k3s</kbd></a>
     
 
 </div>
@@ -803,9 +777,9 @@ EOF
     <h4 class="post-title"><a href="/2021/04/06/k8s-on-alma-linux-8/">Kubernetes 1.20 のクラスタを AlmaLinux 8で構築する</a></h4>
     <h5>Tue, Apr 6, 2021</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/alma-linux"><kbd class="item-tag">alma-linux</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/alma-linux"><kbd class="item-tag">alma-linux</kbd></a>
     
 
 </div>
@@ -821,13 +795,13 @@ EOF
     <h4 class="post-title"><a href="/2020/12/20/k8s-zundoko-ansible-operator/">ズンドコキヨシ with Kubernetes Ansible Operator - Operator SDKのAnsible Operatorを使ってみた</a></h4>
     <h5>Sun, Dec 20, 2020</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/operator-sdk"><kbd class="item-tag">operator-sdk</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/operator-sdk"><kbd class="item-tag">operator-sdk</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/zundoko"><kbd class="item-tag">zundoko</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/zundoko"><kbd class="item-tag">zundoko</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/ansible"><kbd class="item-tag">ansible</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/ansible"><kbd class="item-tag">ansible</kbd></a>
     
 
 </div>
@@ -843,9 +817,9 @@ EOF
     <h4 class="post-title"><a href="/2020/12/06/cri-dockerd/">Kubernetesでdockershimが廃止されても、KubernetesでDockerが使えなくなるわけじゃないよ</a></h4>
     <h5>Sun, Dec 6, 2020</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
 
 </div>
@@ -861,9 +835,9 @@ EOF
     <h4 class="post-title"><a href="/2020/10/31/metallb/">MetalLB入門 ― オンプレKubernetesクラスタでLoadBalancerタイプのServiceを使う</a></h4>
     <h5>Sat, Oct 31, 2020</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/metallb"><kbd class="item-tag">metallb</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/metallb"><kbd class="item-tag">metallb</kbd></a>
     
 
 </div>
@@ -879,11 +853,11 @@ EOF
     <h4 class="post-title"><a href="/2020/10/11/rook-ceph/">Rook/CephでCephFSを試す</a></h4>
     <h5>Sun, Oct 11, 2020</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/rook"><kbd class="item-tag">rook</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/rook"><kbd class="item-tag">rook</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/ceph"><kbd class="item-tag">ceph</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/ceph"><kbd class="item-tag">ceph</kbd></a>
     
 
 </div>
@@ -899,9 +873,9 @@ EOF
     <h4 class="post-title"><a href="/2019/12/11/kong-ingress-controller/">Kong Ingress ControllerでKongの設定を管理する</a></h4>
     <h5>Wed, Dec 11, 2019</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/kong"><kbd class="item-tag">kong</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kong"><kbd class="item-tag">kong</kbd></a>
     
 
 </div>
@@ -917,9 +891,9 @@ EOF
     <h4 class="post-title"><a href="/2019/12/05/k8s-on-centos8-with-containerd/">Kubernetes 1.16 のクラスタを CentOS 8 と containerd で構築する</a></h4>
     <h5>Thu, Dec 5, 2019</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/containerd"><kbd class="item-tag">containerd</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/containerd"><kbd class="item-tag">containerd</kbd></a>
     
 
 </div>
@@ -935,7 +909,7 @@ EOF
     <h4 class="post-title"><a href="/2019/09/23/k8s-ecosystem-misc/">Kubernetesのエコシステム ー その他雑多</a></h4>
     <h5>Mon, Sep 23, 2019</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
 
 </div>
@@ -951,7 +925,7 @@ EOF
     <h4 class="post-title"><a href="/2019/08/14/k8s-ecosystem-k8s-variations-and-container-host-oses/">Kubernetesのエコシステム ー KubernetesバリエーションとコンテナホストOS編</a></h4>
     <h5>Wed, Aug 14, 2019</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
 
 </div>
@@ -967,11 +941,11 @@ EOF
     <h4 class="post-title"><a href="/2019/07/27/introduction-to-k8s/">Kubernetes入門</a></h4>
     <h5>Sat, Jul 27, 2019</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/microservices"><kbd class="item-tag">microservices</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/microservices"><kbd class="item-tag">microservices</kbd></a>
     
 
 </div>
@@ -987,15 +961,15 @@ EOF
     <h4 class="post-title"><a href="/2019/07/26/k8s-meetup-tokyo-21/">Kubernetes Meetup Tokyo #21 - Cloud Native CI/CD に行ってきた</a></h4>
     <h5>Fri, Jul 26, 2019</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/argo"><kbd class="item-tag">argo</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/argo"><kbd class="item-tag">argo</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/gitops"><kbd class="item-tag">gitops</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/gitops"><kbd class="item-tag">gitops</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/spinnaker"><kbd class="item-tag">spinnaker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/spinnaker"><kbd class="item-tag">spinnaker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/argo"><kbd class="item-tag">argo</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/argo"><kbd class="item-tag">argo</kbd></a>
     
 
 </div>
@@ -1011,7 +985,7 @@ EOF
     <h4 class="post-title"><a href="/2019/06/23/k8s-ecosystem-preparing-k8s-cluster/">Kubernetesのエコシステム ー Kubernetesクラスタ構築編</a></h4>
     <h5>Sun, Jun 23, 2019</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
 
 </div>
@@ -1027,11 +1001,11 @@ EOF
     <h4 class="post-title"><a href="/2019/06/15/k8s-ecosystem-container-runtimes/">Kubernetesのエコシステム ー コンテナランタイム編</a></h4>
     <h5>Sat, Jun 15, 2019</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/containerd"><kbd class="item-tag">containerd</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/containerd"><kbd class="item-tag">containerd</kbd></a>
     
 
 </div>
@@ -1047,13 +1021,13 @@ EOF
     <h4 class="post-title"><a href="/2019/03/08/k8s-zundoko-operator/">ズンドコキヨシ with Kubernetes Operator - KubebuilderでKubernetes Operatorを作ってみた</a></h4>
     <h5>Fri, Mar 8, 2019</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/kubebuilder"><kbd class="item-tag">kubebuilder</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubebuilder"><kbd class="item-tag">kubebuilder</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/zundoko"><kbd class="item-tag">zundoko</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/zundoko"><kbd class="item-tag">zundoko</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/golang"><kbd class="item-tag">golang</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/golang"><kbd class="item-tag">golang</kbd></a>
     
 
 </div>
@@ -1069,15 +1043,15 @@ EOF
     <h4 class="post-title"><a href="/2018/06/17/packer-k8s/">Packer &#43; Ansible on Windows 10でKubernetes 1.10のクラスタ on VirtualBoxを全自動構築</a></h4>
     <h5>Sun, Jun 17, 2018</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/ansible"><kbd class="item-tag">ansible</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/ansible"><kbd class="item-tag">ansible</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/packer"><kbd class="item-tag">packer</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/packer"><kbd class="item-tag">packer</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/msys2"><kbd class="item-tag">msys2</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/msys2"><kbd class="item-tag">msys2</kbd></a>
     
 
 </div>
@@ -1093,11 +1067,11 @@ EOF
     <h4 class="post-title"><a href="/2018/06/03/build-k8s-cluster-by-ansible/">Kubernetes 1.10のクラスタを全手動で構築するのをAnsibleで全自動化した</a></h4>
     <h5>Sun, Jun 3, 2018</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/ansible"><kbd class="item-tag">ansible</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/ansible"><kbd class="item-tag">ansible</kbd></a>
     
 
 </div>
@@ -1113,9 +1087,9 @@ EOF
     <h4 class="post-title"><a href="/2018/05/04/kubernetes-with-weave-net/">Kubernetes 1.10のクラスタにWeave Netをデプロイする</a></h4>
     <h5>Fri, May 4, 2018</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
 
 </div>
@@ -1131,9 +1105,9 @@ EOF
     <h4 class="post-title"><a href="/2018/04/17/kubernetes110-from-scratch/">Kubernetes 1.10をスクラッチから全手動で構築</a></h4>
     <h5>Tue, Apr 17, 2018</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
 
 </div>
@@ -1149,13 +1123,13 @@ EOF
     <h4 class="post-title"><a href="/2018/04/01/hello-skaffold/">Skaffoldを触ってみた</a></h4>
     <h5>Sun, Apr 1, 2018</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/skaffold"><kbd class="item-tag">skaffold</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/skaffold"><kbd class="item-tag">skaffold</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/minikube"><kbd class="item-tag">minikube</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/minikube"><kbd class="item-tag">minikube</kbd></a>
     
 
 </div>
@@ -1171,9 +1145,9 @@ EOF
     <h4 class="post-title"><a href="/2017/10/31/retry-dashboard-on-k8s-cluster-by-kubeadm/">Kubernetes 1.8のアクセス制御について。あとDashboard。</a></h4>
     <h5>Tue, Oct 31, 2017</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
 
 </div>
@@ -1189,11 +1163,11 @@ EOF
     <h4 class="post-title"><a href="/2017/10/21/build-kubernetes-cluster-by-kubeadm/">Kubernetes1.8のクラスタを構築する。kubeadmで。</a></h4>
     <h5>Sat, Oct 21, 2017</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/kubeadm"><kbd class="item-tag">kubeadm</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubeadm"><kbd class="item-tag">kubeadm</kbd></a>
     
 
 </div>
@@ -1209,13 +1183,13 @@ EOF
     <h4 class="post-title"><a href="/2017/10/11/goslings-on-kubernetes-cont/">Kubernetesのチュートリアルをやる</a></h4>
     <h5>Wed, Oct 11, 2017</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/goslings"><kbd class="item-tag">goslings</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/goslings"><kbd class="item-tag">goslings</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/minikube"><kbd class="item-tag">minikube</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/minikube"><kbd class="item-tag">minikube</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
 
 </div>
@@ -1231,13 +1205,13 @@ EOF
     <h4 class="post-title"><a href="/2017/10/10/goslings-on-kubernetes/">Kubernetes 1.8が出たので、Minikubeを触ってみる</a></h4>
     <h5>Tue, Oct 10, 2017</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/goslings"><kbd class="item-tag">goslings</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/goslings"><kbd class="item-tag">goslings</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/kubernetes"><kbd class="item-tag">Kubernetes</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/minikube"><kbd class="item-tag">minikube</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/minikube"><kbd class="item-tag">minikube</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
 
 </div>
@@ -1253,13 +1227,13 @@ EOF
     <h4 class="post-title"><a href="/2017/08/14/webdriverio-chrome/">WebdriverIOとChromeのヘッドレスモードで自動ブラウザテストするDockerイメージ: webdriverio-chrome</a></h4>
     <h5>Mon, Aug 14, 2017</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/servicenow"><kbd class="item-tag">servicenow</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/servicenow"><kbd class="item-tag">servicenow</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/selenium"><kbd class="item-tag">selenium</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/selenium"><kbd class="item-tag">selenium</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/webdriverio"><kbd class="item-tag">webdriverio</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/webdriverio"><kbd class="item-tag">webdriverio</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
 
 </div>
@@ -1275,13 +1249,13 @@ EOF
     <h4 class="post-title"><a href="/2016/09/15/pcap4j-on-hyper-v-container-on-win10/">Pcap4J on Nano Server on Hyper-V Containers on Windows 10 on VMware Playerにトライ</a></h4>
     <h5>Thu, Sep 15, 2016</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/windows"><kbd class="item-tag">windows</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/windows"><kbd class="item-tag">windows</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/nanoserver"><kbd class="item-tag">nanoserver</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/nanoserver"><kbd class="item-tag">nanoserver</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
 
 </div>
@@ -1297,11 +1271,11 @@ EOF
     <h4 class="post-title"><a href="/2016/09/12/unzip-on-nanoserver/">Hyper-Vコンテナ(Nano Server)でunzipしたいならjarを使え</a></h4>
     <h5>Mon, Sep 12, 2016</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/windows"><kbd class="item-tag">windows</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/windows"><kbd class="item-tag">windows</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/nanoserver"><kbd class="item-tag">nanoserver</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/nanoserver"><kbd class="item-tag">nanoserver</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
 
 </div>
@@ -1317,9 +1291,9 @@ EOF
     <h4 class="post-title"><a href="/2016/07/31/docker-for-windows/">Docker for Windowsがコレジャナかった</a></h4>
     <h5>Sun, Jul 31, 2016</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/windows"><kbd class="item-tag"> windows</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/windows"><kbd class="item-tag">windows</kbd></a>
     
 
 </div>
@@ -1335,11 +1309,11 @@ EOF
     <h4 class="post-title"><a href="/2016/07/11/windows_containers_on_tp5/">Windows Server 2016 TP5でWindows Containersにリトライ</a></h4>
     <h5>Mon, Jul 11, 2016</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/windows"><kbd class="item-tag">windows</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/windows"><kbd class="item-tag">windows</kbd></a>
     
 
 </div>
@@ -1355,11 +1329,11 @@ EOF
     <h4 class="post-title"><a href="/2016/01/22/pcap4j-meets-windows-containers/">Pcap4J Meets Windows Containers</a></h4>
     <h5>Fri, Jan 22, 2016</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/windows"><kbd class="item-tag">windows</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/windows"><kbd class="item-tag">windows</kbd></a>
     
 
 </div>
@@ -1375,9 +1349,9 @@ EOF
     <h4 class="post-title"><a href="/2015/07/27/another-way-to-capture-lan-packets-with-pcap4j-container/">Another way to capture LAN packets with pcap4j container</a></h4>
     <h5>Mon, Jul 27, 2015</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
     
 
 </div>
@@ -1393,9 +1367,9 @@ EOF
     <h4 class="post-title"><a href="/2015/07/25/how-to-capture-packets-on-a-local-network-with-pcap4j-container/">How to capture packets on a local network with Pcap4J container</a></h4>
     <h5>Sat, Jul 25, 2015</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
     
 
 </div>
@@ -1411,11 +1385,11 @@ EOF
     <h4 class="post-title"><a href="/2015/07/19/pcap4j-container-with-runc/">Pcap4J container with runC</a></h4>
     <h5>Sun, Jul 19, 2015</h5>
     
-    <a href="https://www.kaitoy.xyz/tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/pcap4j"><kbd class="item-tag">pcap4j</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/runc"><kbd class="item-tag">runc</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/runc"><kbd class="item-tag">runc</kbd></a>
     
-    <a href="https://www.kaitoy.xyz/tags/docker"><kbd class="item-tag">docker</kbd></a>
+    <a href="https://www.kaitoy.xyz//tags/docker"><kbd class="item-tag">docker</kbd></a>
     
 
 </div>
@@ -1428,8 +1402,8 @@ EOF
         <h4 class="page-header">Comments</h4>
 
         <div id="disqus_thread"></div>
-<script type="application/javascript">
-    var disqus_config = function () {
+<script>
+    window.disqus_config = function () {
     
     
     
@@ -1445,8 +1419,9 @@ EOF
         (d.head || d.body).appendChild(s);
     })();
 </script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+		<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+		<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+	
 
     
 
@@ -1454,7 +1429,7 @@ EOF
 
         <footer>
 
-            <p class="copyright text-muted">&copy; 2015 Kaito Yamada. Powered by <a href="https://gohugo.io">Hugo</a> and <a href="https://github.com/calintat/minimal">Minimal</a></p>
+            <p class="copyright text-muted">© 2015 Kaito Yamada. Powered by <a href="https://gohugo.io">Hugo</a> and <a href="https://github.com/calintat/minimal">Minimal</a></p>
 
         </footer>
 

@@ -27,5 +27,6 @@ This is a guide for AI to write a technical blog post that mimics my style.
 ### Others
 - Add a `<!--more-->` tag after the introduction.
 - Add a `{{< google-adsense >}}` tag after the `<!--more-->` tag.
+- Use `**bold**`, not `__bold__` (underscores don't work between Japanese characters). If the bold text starts or ends with punctuation such as `「」（）。`, keep the punctuation outside (`「**foo**」`) or use `<strong>foo</strong>`; otherwise it won't be rendered bold.
 - Don't hesitate to translate and cite other articles, but be sure to get permission and mention the original author.
 - Feel free to express your own thoughts and opinions about the cited content.
