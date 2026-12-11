@@ -1,3 +1,3 @@
 @echo off
 
-hugo -d docs
+hugo -d docs --cleanDestinationDir

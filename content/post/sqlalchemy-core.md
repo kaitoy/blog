@@ -6,6 +6,7 @@ tags = ["python", "sqlalchemy",]
 draft = false
 cover = "sqlalchemy.png"
 slug = "sqlalchemy-core"
+aliases = ["/2020/11/05/sqlalchemy/"]
 highlight = true
 highlightStyle = "monokai"
 highlightLanguages = []

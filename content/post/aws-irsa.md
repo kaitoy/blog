@@ -6,6 +6,7 @@ tags = ["AWS", "eks", "iam", "irsa", "Kubernetes"]
 draft = false
 cover = "eks.png"
 slug = "aws-irsa"
+aliases = ["/2022/09/10/aws-irsa/"]
 highlight = true
 highlightStyle = "monokai"
 highlightLanguages = []

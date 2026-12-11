@@ -4,6 +4,7 @@ title: "Kubernetesのエコシステム ー Kubernetesバリエーションと�
 date: 2019-08-14
 cover: "kubernetes.png"
 slug: "k8s-ecosystem-k8s-variations-and-container-host-oses"
+aliases: ["/2019/08/14/k8s-ecosystem-preparing-k8s-cluster/"]
 tags: ["Kubernetes"]
 draft: false
 ---
